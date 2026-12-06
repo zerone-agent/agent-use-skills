@@ -66,6 +66,7 @@ AgentUse Skills 支持以下 AI Agent 框架：
 | **[agent-browser](awesome-skills/introductions/zh/agent-browser.md)** | 基于 Rust 的高性能无头浏览器自动化 CLI。支持 Agent 导航、交互及快照获取。 | 🔍 待验证 |
 | **[github](awesome-skills/introductions/zh/github.md)** | GitHub 官方 CLI 集成，支持管理 Issue、PR 及监控 CI/CD 流水线运行详情。 | 🔍 待验证 |
 | **[content-research-writer](awesome-skills/introductions/zh/content-research-writer.md)** | 内容写作协作技能，帮助调研、构建大纲、撰写草稿并优化内容，支持引用管理，同时保持你独特的写作风格。 | ✅ 已验证 |
+| **[socialmediascraper-research](awesome-skills/introductions/zh/socialmediascraper-research.md)** | 20 个公开数据研究工作流；已检查 Claude Code 本地安装，未实测数据执行。 | 🔍 待验证 |
 | **[deep-research](awesome-skills/introductions/zh/deep-research.md)** | 自主多步骤深度研究技能，利用 Gemini Deep Research Agent 进行市场分析、文献综述、尽职调查等，生成带引用的详细报告。 | ✅ 已验证 |
 | **[humanizer](awesome-skills/introductions/zh/humanizer.md)** | 识别并消除文本中的 AI 写作痕迹，使文字听起来更自然、更具人情味。 | ✅ 已验证 |
 | **[meeting-minutes](awesome-skills/introductions/zh/meeting-minutes.md)** | AWS Kiro 官方示例技能：使用 mlx-whisper 将会议录音（音/视频）转录为结构化中文会议纪要，可选生成工作日报。 | 🔍 待验证 |
