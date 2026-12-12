@@ -170,12 +170,29 @@ command_replacements = {
 }
 
 def normalize(text: str) -> str:
-    return "\n".join(line.rstrip() for line in text.strip().splitlines())
+    return "\n".join(line.rstrip() for line in text.splitlines())
 
 assert normalize("- item\n\nParagraph") != normalize("- item Paragraph")
 assert normalize("Paragraph\n\n    code") != normalize("Paragraph\n\n  code")
+assert normalize("\nParagraph\n") != normalize("Paragraph")
+assert normalize("  Paragraph") != normalize("Paragraph")
+
+def verify_guide_text(lang: str, output: str, guide_path: Path) -> None:
+    in_code = False
+    for line in output.splitlines():
+        if line.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        assert len(line) <= 120, f"Non-code line exceeds 120 characters: {guide_path}"
+        if lang == "zh":
+            assert not any(phrase in line for phrase in ("do you have", "Read my daily note", "Search my vault")), guide_path
+        else:
+            assert not any("\u4e00" <= char <= "\u9fff" for char in line), guide_path
 
 def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> None:
+    verify_guide_text(lang, output, guide_path)
     assert "--agent universal" in output, f"Missing Universal target: {guide_path}"
     assert "~/.config/agents/skills/" in output or '"$HOME"/.config/agents/skills/' in output, guide_path
     assert "including InsightFlow" not in output and "包括 InsightFlow" not in output, guide_path
@@ -183,8 +200,9 @@ def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> No
     if skill == "ego-browser":
         assert "ego-browser" in output and "ego lite" in output, guide_path
         assert "ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser" in output, guide_path
-        assert "rm -f ~/.agents/skills/ego-browser" in output, guide_path
-        assert "rm -rf ~/.config/agents/skills/ego-browser" in output, guide_path
+        uninstall = bash_blocks(output)[-1]
+        assert "rm -f ~/.agents/skills/ego-browser" in uninstall, guide_path
+        assert "rm -rf ~/.config/agents/skills/ego-browser" in uninstall, guide_path
         with tempfile.TemporaryDirectory() as home:
             source = Path(home) / ".config/agents/skills/ego-browser"
             source.mkdir(parents=True)
@@ -193,10 +211,9 @@ def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> No
             (target / "ego-browser").symlink_to(source, target_is_directory=True)
             (target / "unrelated").mkdir()
             (source.parent / "unrelated").mkdir()
-            uninstall = bash_blocks(output)[-1]
             cleanup = "\n".join(line for line in uninstall.splitlines() if line.startswith("rm "))
             subprocess.run(["bash", "-c", cleanup], env=dict(os.environ, HOME=home), check=True)
-            assert not (target / "ego-browser").exists(), guide_path
+            assert not (target / "ego-browser").is_symlink() and not (target / "ego-browser").exists(), guide_path
             assert not source.exists(), guide_path
             assert (target / "unrelated").is_dir(), guide_path
             assert (source.parent / "unrelated").is_dir(), guide_path
@@ -204,8 +221,9 @@ def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> No
     assert "Feishu CLI" in output and "lark-cli" in output and "@larksuite/cli" in output, guide_path
     assert 'ln -s "$skill" "$HOME/.agents/skills/$name"' in output, guide_path
     assert "Re-run the symlink loop in step 2" in output or "重新执行第 2 步中的符号链接循环" in output, guide_path
-    assert "rm -rf ~/.agents/skills/lark-*" in output, guide_path
-    assert "rm -rf ~/.config/agents/skills/lark-*" in output, guide_path
+    uninstall = bash_blocks(output)[-1]
+    assert "rm -rf ~/.agents/skills/lark-*" in uninstall, guide_path
+    assert "rm -rf ~/.config/agents/skills/lark-*" in uninstall, guide_path
     install_block = bash_blocks(output)[1]
     loop_setup = "mkdir -p ~/.agents/skills\n" + install_block[install_block.index("for skill"):]
     with tempfile.TemporaryDirectory() as home:
@@ -222,7 +240,6 @@ def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> No
         assert (target / "lark-one").resolve() == (source / "lark-one").resolve(), guide_path
         assert (target / "lark-two").resolve() == (source / "lark-two").resolve(), guide_path
         assert (target / "unrelated").is_dir(), guide_path
-        uninstall = bash_blocks(output)[-1]
         cleanup = "\n".join(line for line in uninstall.splitlines() if line.startswith("rm "))
         subprocess.run(["bash", "-c", cleanup], env=env, check=True)
         assert not (target / "lark-one").is_symlink() and not (target / "lark-one").exists(), guide_path
@@ -456,17 +473,18 @@ for skill in skills:
             assert "~/.config/agents/skills/" in output or '"$HOME"/.config/agents/skills/' in output, guide
             for block in extract(output):
                 subprocess.run(["bash", "-n"], input=block, text=True, check=True)
+            uninstall = extract(output)[-1]
             if skill == "ego-browser":
                 assert "ego-browser" in output and "ego lite" in output, guide
                 assert "ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser" in output, guide
-                assert "rm -f ~/.agents/skills/ego-browser" in output, guide
-                assert "rm -rf ~/.config/agents/skills/ego-browser" in output, guide
+                assert "rm -f ~/.agents/skills/ego-browser" in uninstall, guide
+                assert "rm -rf ~/.config/agents/skills/ego-browser" in uninstall, guide
             else:
                 assert "Feishu CLI" in output and "lark-cli" in output and "@larksuite/cli" in output, guide
                 assert 'ln -s "$skill" "$HOME/.agents/skills/$name"' in output, guide
                 assert "Re-run the symlink loop in step 2" in output or "重新执行第 2 步中的符号链接循环" in output, guide
-                assert "rm -rf ~/.agents/skills/lark-*" in output, guide
-                assert "rm -rf ~/.config/agents/skills/lark-*" in output, guide
+                assert "rm -rf ~/.agents/skills/lark-*" in uninstall, guide
+                assert "rm -rf ~/.config/agents/skills/lark-*" in uninstall, guide
         elif skill == "skill-market":
             old = "~/.agents/agent-use-skills/awesome-skills/skills/skill-market/scripts/market.py list"
             expected_blocks = [block.replace(old, f"python3 {old}") for block in extract(source.read_text())]
@@ -494,6 +512,27 @@ git add README.md README-zh.md
 git commit -m "docs(insightflow): add supported framework entry"
 git diff --check main...HEAD
 git diff --stat main...HEAD
+python3 - <<'PY'
+from pathlib import Path
+import subprocess
+
+skills = ("skill-market", "zhub-management", "jev-router", "obsidian-cli", "officecli", "opencli", "ego-browser", "feishu-cli")
+expected = {
+    ".gitignore",
+    "README.md",
+    "README-zh.md",
+    "docs/superpowers/specs/2026-12-12-insightflow-design.md",
+    "docs/superpowers/plans/2026-12-12-insightflow.md",
+}
+for skill in skills:
+    for lang in ("en", "zh"):
+        expected.add(f"awesome-skills/insightflow/{skill}/INSTALL-{lang}.md")
+        expected.add(f"awesome-skills/introductions/{lang}/{skill}.md")
+actual = set(subprocess.check_output(["git", "diff", "--name-only", "main...HEAD"], text=True).splitlines())
+assert actual == expected, f"Scope mismatch: missing={expected - actual}, extra={actual - expected}"
+assert not any(path.startswith(("awesome-skills/skills/", "agent-ready/")) for path in actual)
+print("PASS: final branch scope contains exactly the 37 intended files")
+PY
 ```
 
 Expected final branch contents: one design document, one implementation plan, 16 InsightFlow installation guides,
