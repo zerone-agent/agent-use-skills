@@ -49,6 +49,7 @@ Zerone Hub Management 支持以下 AI 编辑器和平台：
 - [OpenCode](../../opencode/zhub-management/INSTALL-zh.md)
 - [OpenClaw](../../openclaw/zhub-management/INSTALL-zh.md)
 - [Zerone](../../zerone/zhub-management/INSTALL-zh.md)
+- [InsightFlow](../../insightflow/zhub-management/INSTALL-zh.md)
 - [Qoder](../../qoder/zhub-management/INSTALL-zh.md)
 
 ---

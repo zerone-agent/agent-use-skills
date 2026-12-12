@@ -43,6 +43,7 @@ OpenCLI 支持以下 AI 编辑器和平台：
 - [OpenCode](../../opencode/opencli/INSTALL-zh.md)
 - [OpenClaw](../../openclaw/opencli/INSTALL-zh.md)
 - [Zerone](../../zerone/opencli/INSTALL-zh.md)
+- [InsightFlow](../../insightflow/opencli/INSTALL-zh.md)
 - [Qoder](../../qoder/opencli/INSTALL-zh.md)
 
 ---

@@ -49,6 +49,7 @@ Obsidian CLI supports the following AI editors and platforms:
 - [OpenCode](../../opencode/obsidian-cli/INSTALL-en.md)
 - [OpenClaw](../../openclaw/obsidian-cli/INSTALL-en.md)
 - [Zerone](../../zerone/obsidian-cli/INSTALL-en.md)
+- [InsightFlow](../../insightflow/obsidian-cli/INSTALL-en.md)
 - [Qoder](../../qoder/obsidian-cli/INSTALL-en.md)
 
 ---

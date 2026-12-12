@@ -32,6 +32,7 @@ Feishu CLI supports the following AI editors and platforms:
 - [OpenCode](../../opencode/feishu-cli/INSTALL-en.md)
 - [OpenClaw](../../openclaw/feishu-cli/INSTALL-en.md)
 - [Zerone](../../zerone/feishu-cli/INSTALL-en.md)
+- [InsightFlow](../../insightflow/feishu-cli/INSTALL-en.md)
 - [Qoder](../../qoder/feishu-cli/INSTALL-en.md)
 
 Skills are installed through the official `npx skills add` channel, which detects installed agent CLIs; `lark-cli` is a machine-level dependency independent of the host platform. All seven listed platforms are verified.
