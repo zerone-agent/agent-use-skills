@@ -33,6 +33,7 @@ Jev Model Router supports the following AI editors and platforms:
 - [OpenCode](../../opencode/jev-router/INSTALL-en.md)
 - [OpenClaw](../../openclaw/jev-router/INSTALL-en.md)
 - [Zerone](../../zerone/jev-router/INSTALL-en.md)
+- [InsightFlow](../../insightflow/jev-router/INSTALL-en.md)
 - [Qoder](../../qoder/jev-router/INSTALL-en.md)
 
 ---

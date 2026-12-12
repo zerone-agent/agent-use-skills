@@ -43,6 +43,7 @@ OpenCLI supports the following AI editors and platforms:
 - [OpenCode](../../opencode/opencli/INSTALL-en.md)
 - [OpenClaw](../../openclaw/opencli/INSTALL-en.md)
 - [Zerone](../../zerone/opencli/INSTALL-en.md)
+- [InsightFlow](../../insightflow/opencli/INSTALL-en.md)
 - [Qoder](../../qoder/opencli/INSTALL-en.md)
 
 ---

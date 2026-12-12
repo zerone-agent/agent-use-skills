@@ -33,6 +33,7 @@ Jev Model Router 支持以下 AI 编辑器和平台：
 - [OpenCode](../../opencode/jev-router/INSTALL-zh.md)
 - [OpenClaw](../../openclaw/jev-router/INSTALL-zh.md)
 - [Zerone](../../zerone/jev-router/INSTALL-zh.md)
+- [InsightFlow](../../insightflow/jev-router/INSTALL-zh.md)
 - [Qoder](../../qoder/jev-router/INSTALL-zh.md)
 
 ---

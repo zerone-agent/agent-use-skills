@@ -34,6 +34,7 @@ ego-browser 支持以下 AI 编辑器和平台：
 - [OpenCode](../../opencode/ego-browser/INSTALL-zh.md)
 - [OpenClaw](../../openclaw/ego-browser/INSTALL-zh.md)
 - [Zerone](../../zerone/ego-browser/INSTALL-zh.md)
+- [InsightFlow](../../insightflow/ego-browser/INSTALL-zh.md)
 - [Qoder](../../qoder/ego-browser/INSTALL-zh.md)
 
 ---

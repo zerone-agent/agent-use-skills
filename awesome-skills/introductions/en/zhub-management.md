@@ -49,6 +49,7 @@ Zerone Hub Management supports the following AI editors and platforms:
 - [OpenCode](../../opencode/zhub-management/INSTALL-en.md)
 - [OpenClaw](../../openclaw/zhub-management/INSTALL-en.md)
 - [Zerone](../../zerone/zhub-management/INSTALL-en.md)
+- [InsightFlow](../../insightflow/zhub-management/INSTALL-en.md)
 - [Qoder](../../qoder/zhub-management/INSTALL-en.md)
 
 ---

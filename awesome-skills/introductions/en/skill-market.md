@@ -29,6 +29,7 @@ Skill Market supports the following AI editors and platforms:
 - [OpenCode](../../opencode/skill-market/INSTALL-en.md)
 - [OpenClaw](../../openclaw/skill-market/INSTALL-en.md)
 - [Zerone](../../zerone/skill-market/INSTALL-en.md)
+- [InsightFlow](../../insightflow/skill-market/INSTALL-en.md)
 - [Qoder](../../qoder/skill-market/INSTALL-en.md)
 
 ---

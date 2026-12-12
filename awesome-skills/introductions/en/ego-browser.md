@@ -34,6 +34,7 @@ ego-browser supports the following AI editors and platforms:
 - [OpenCode](../../opencode/ego-browser/INSTALL-en.md)
 - [OpenClaw](../../openclaw/ego-browser/INSTALL-en.md)
 - [Zerone](../../zerone/ego-browser/INSTALL-en.md)
+- [InsightFlow](../../insightflow/ego-browser/INSTALL-en.md)
 - [Qoder](../../qoder/ego-browser/INSTALL-en.md)
 
 ---

@@ -49,6 +49,7 @@ Obsidian CLI 支持以下 AI 编辑器和平台：
 - [OpenCode](../../opencode/obsidian-cli/INSTALL-zh.md)
 - [OpenClaw](../../openclaw/obsidian-cli/INSTALL-zh.md)
 - [Zerone](../../zerone/obsidian-cli/INSTALL-zh.md)
+- [InsightFlow](../../insightflow/obsidian-cli/INSTALL-zh.md)
 - [Qoder](../../qoder/obsidian-cli/INSTALL-zh.md)
 
 ---
