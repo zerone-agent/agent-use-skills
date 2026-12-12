@@ -136,6 +136,21 @@ Each framework provides its own skill loading mechanism. Please refer to the ins
 | **[DCF Valuation Modeler](awesome-skills/introductions/en/cashflow-valuation.md)** | A DCF valuation skill covering free-cash-flow forecasts, terminal value, enterprise value, and sensitivity analysis. | 🔍 Pending Verification |
 | **[Due Diligence Meeting Prep](awesome-skills/introductions/en/dd-meeting-prep.md)** | A diligence-meeting preparation skill that produces targeted questions, benchmarks, and red flags to probe. | 🔍 Pending Verification |
 | **[Announcement Analysis](awesome-skills/introductions/en/doubao-announcement-analysis.md)** | An announcement-interpretation skill that explains what changed, why it matters, and how it may affect a listed company. | 🔍 Pending Verification |
+| **[Daily Stock Report](awesome-skills/introductions/en/doubao-daily-stock.md)** | A dated daily-report skill for one listed stock, covering price action, capital flows, news, technicals, expectations, and risks. | 🔍 Pending Verification |
+| **[Earnings Analysis](awesome-skills/introductions/en/doubao-earnings-analysis.md)** | An earnings-analysis skill for expectation gaps, one-off items, reporting quality, and durable performance drivers. | 🔍 Pending Verification |
+| **[Financial Model Builder](awesome-skills/introductions/en/doubao-finance-model-builder.md)** | A modeling skill for three-statement, DCF, reverse DCF, LBO, and comparable-company analysis. | 🔍 Pending Verification |
+| **[Public Company Analysis](awesome-skills/introductions/en/doubao-public-company-analysis.md)** | A fundamental research skill for a listed company's business model, competitive position, financial quality, valuation, and risks. | 🔍 Pending Verification |
+| **[Equity Earnings Review](awesome-skills/introductions/en/equity-earnings-review.md)** | A sell-side earnings-review generator covering expectation gaps, guidance, forecast revisions, segments, and valuation updates. | 🔍 Pending Verification |
+| **[Financial Report Reader](awesome-skills/introductions/en/financial-report-reader.md)** | A financial-statement reader that detects cross-statement anomalies and cash-quality risks. | 🔍 Pending Verification |
+| **[Multi-Stock Comparison](awesome-skills/introductions/en/multi-stock-comparison.md)** | A peer-comparison skill for operations, financials, valuation, relative value, and portfolio fit. | 🔍 Pending Verification |
+| **[Company One-Pager](awesome-skills/introductions/en/pai-company-one-pager.md)** | A concise company one-pager covering business economics, recent changes, operating quality, thesis, validation points, and risks. | 🔍 Pending Verification |
+| **[SaaS Financial Analyzer](awesome-skills/introductions/en/saas-analyzer.md)** | A SaaS analytics skill for ARR, retention, unit economics, and benchmark health. | 🔍 Pending Verification |
+
+### Industry & Sector Research
+
+| Skill Name | Description | Status |
+| :--- | :--- | :--- |
+| **[Commodity Research Outlook](awesome-skills/introductions/en/commodity-research-outlook.md)** | A sell-side commodity research and outlook skill covering energy, metals, and agriculture. | 🔍 Pending Verification |
 <!-- END GENERATED FINANCE SKILLS -->
 
 ## 🛠️ Skill Development & Contribution
