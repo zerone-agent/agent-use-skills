@@ -40,6 +40,7 @@ OfficeCLI supports the following AI editors and platforms:
 - [OpenCode](../../opencode/officecli/INSTALL-en.md)
 - [OpenClaw](../../openclaw/officecli/INSTALL-en.md)
 - [Zerone](../../zerone/officecli/INSTALL-en.md)
+- [InsightFlow](../../insightflow/officecli/INSTALL-en.md)
 - [Qoder](../../qoder/officecli/INSTALL-en.md)
 
 ---
