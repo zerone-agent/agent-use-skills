@@ -114,6 +114,30 @@ Each framework provides its own skill loading mechanism. Please refer to the ins
 | **[colleague-skill](awesome-skills/introductions/en/colleague-skill.md)** | A tool that distills a colleague into an AI Skill by automatically collecting Feishu/DingTalk data. | 🔍 Pending Verification |
 | **[feishu-cli](awesome-skills/introductions/en/feishu-cli.md)** | Official Feishu/Lark CLI (lark-cli) with 26 AI Agent Skills and 200+ commands across 18 business domains — dual Bot/User identity, OS-keychain credentials, three-layer command system. | ✅ Verified |
 
+<!-- BEGIN GENERATED FINANCE SKILLS -->
+## 💹 Finance & Investment Research
+
+### General Investment Research
+
+| Skill Name | Description | Status |
+| :--- | :--- | :--- |
+| **[China Finance Data](awesome-skills/introductions/en/cn-finance-data.md)** | A Tushare Pro data-access skill for A-shares, HK stocks, U.S. equities, funds, futures, bonds, and macro indicators. | 🔍 Pending Verification |
+| **[Market Hotspot Analysis](awesome-skills/introductions/en/doubao-market-hotspot.md)** | An event-driven research skill that traces how macro, policy, regulatory, geopolitical, and industry events affect companies and markets. | 🔍 Pending Verification |
+| **[Equity Research Report Generator](awesome-skills/introductions/en/equity-research-report-cn.md)** | An institutional-style research report generator for equities, fixed income, strategy, sectors, derivatives, ETFs, and quant research. | 🔍 Pending Verification |
+| **[Initiating Coverage Report](awesome-skills/introductions/en/initiating-coverage.md)** | A five-task workflow for building an institutional-quality equity initiation report. | 🔍 Pending Verification |
+| **[Investment Memo](awesome-skills/introductions/en/investment-memo.md)** | A structured memo generator for investment theses, transaction proposals, thematic analysis, and committee materials. | 🔍 Pending Verification |
+| **[Market Briefing](awesome-skills/introductions/en/market-briefing.md)** | A pre-market, intraday, post-market, and period briefing skill for specified markets. | 🔍 Pending Verification |
+| **[Stock Research Report Generator](awesome-skills/introductions/en/stock-research-report-cn.md)** | A brokerage-style report generator for company research, sector tracking, and investment briefs. | 🔍 Pending Verification |
+
+### Company Research
+
+| Skill Name | Description | Status |
+| :--- | :--- | :--- |
+| **[DCF Valuation Modeler](awesome-skills/introductions/en/cashflow-valuation.md)** | A DCF valuation skill covering free-cash-flow forecasts, terminal value, enterprise value, and sensitivity analysis. | 🔍 Pending Verification |
+| **[Due Diligence Meeting Prep](awesome-skills/introductions/en/dd-meeting-prep.md)** | A diligence-meeting preparation skill that produces targeted questions, benchmarks, and red flags to probe. | 🔍 Pending Verification |
+| **[Announcement Analysis](awesome-skills/introductions/en/doubao-announcement-analysis.md)** | An announcement-interpretation skill that explains what changed, why it matters, and how it may affect a listed company. | 🔍 Pending Verification |
+<!-- END GENERATED FINANCE SKILLS -->
+
 ## 🛠️ Skill Development & Contribution
 
 If you'd like to contribute new skills or improve existing ones:
