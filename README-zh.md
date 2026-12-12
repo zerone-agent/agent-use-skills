@@ -201,6 +201,21 @@ AgentUse Skills 支持以下 AI Agent 框架：
 | **[一级市场公司评估](awesome-skills/introductions/zh/doubao-private-company.md)** | 初步评估一级市场、私募股权或创业项目的投资价值、风险与尽调缺口。 | 🔍 待验证 |
 | **[融资 BP 策划](awesome-skills/introductions/zh/fundraising-bp-planner.md)** | 生成覆盖问题、方案、市场、竞争、团队与融资需求的 BP 大纲。 | 🔍 待验证 |
 | **[投委会备忘录](awesome-skills/introductions/zh/ic-memo.md)** | 整合尽调发现、财务分析与交易条款，形成投委会决策备忘录。 | 🔍 待验证 |
+| **[并购估值模型](awesome-skills/introductions/zh/merger-model.md)** | 构建并购交易的增厚/摊薄、协同效应敏感性与购买价格分摊分析。 | 🔍 待验证 |
+| **[一级市场研究](awesome-skills/introductions/zh/primary-market-research.md)** | 生成 PE/VC 行业研究、赛道深度、市场分析与投资论点材料。 | 🔍 待验证 |
+
+### 合规风控
+
+| 技能名称 | 描述 | 状态 |
+| :--- | :--- | :--- |
+| **[信用风险评分](awesome-skills/introductions/zh/algo-risk-credit.md)** | 构建信用评分卡，评估借款人违约概率与信贷风险。 | 🔍 待验证 |
+| **[合规审查规划](awesome-skills/introductions/zh/compliance-review-planner.md)** | 针对具体业务场景生成包含法规依据、风险等级与整改建议的合规清单。 | 🔍 待验证 |
+| **[KYC 文档解析](awesome-skills/introductions/zh/kyc-doc-parse.md)** | 把投资者或客户开户材料解析为结构化 KYC 字段与文档清单。 | 🔍 待验证 |
+| **[KYC 合规规则](awesome-skills/introductions/zh/kyc-rules.md)** | 对已解析的 KYC 记录应用规则网格，输出可引用的风险评分与缺项。 | 🔍 待验证 |
+| **[再保险管理](awesome-skills/introductions/zh/managing-reinsurance-programs.md)** | 分析再保险分出结构、定价、交易对手信用与组合优化。 | 🔍 待验证 |
+| **[贸易融资工具](awesome-skills/introductions/zh/managing-trade-finance-instruments.md)** | 处理信用证、银行承兑与托收等贸易融资单据及风险分析。 | 🔍 待验证 |
+| **[交易合规监控](awesome-skills/introductions/zh/managing-trade-surveillance.md)** | 监测市场操纵、内幕交易迹象和最佳执行合规问题。 | 🔍 待验证 |
+| **[条款风险审查](awesome-skills/introductions/zh/tos-risk-checker.md)** | 从消费者视角审计服务条款、用户协议与隐私政策中的风险条款。 | 🔍 待验证 |
 
 <!-- END GENERATED FINANCE SKILLS -->
 
