@@ -27,7 +27,7 @@ ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser
 sh ~/.agents/skills/ego-browser/scripts/install.sh
 ```
 
-随后在 ego lite 应用中完成首次启动 onboarding：导入浏览器数据，并将 `ego-browser` 命令注册到 PATH（通常位于 `~/.local/bin`）。
+随后在 ego lite 应用中完成首次启动引导：导入浏览器数据，并将 `ego-browser` 命令注册到 PATH（通常位于 `~/.local/bin`）。
 
 首次启动完成后，将符号链接指向由应用管理的技能副本：
 

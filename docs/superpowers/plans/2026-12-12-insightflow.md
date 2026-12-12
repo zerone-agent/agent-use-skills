@@ -35,8 +35,12 @@ exist, then run repository-wide scope and content checks.
 - The original exact-transformation rule is superseded for `ego-browser` and `feishu-cli`. Those guides use
   `npx skills add ... --agent universal -y -g` and explicit symlinks from `~/.config/agents/skills/` to
   `~/.agents/skills/`; the Feishu guide also reruns its link loop after updates.
-- Standard-guide acceptance applies the approved Chinese translations and normalizes whitespace, including
-  line-wrapped Chinese punctuation. Fenced Bash blocks must still match their Zerone sources byte-for-byte.
+- Standard-guide acceptance applies the approved Chinese translations and an explicit allowlist of line wraps.
+  It normalizes horizontal whitespace only and preserves newline, list, and paragraph boundaries. Fenced Bash blocks
+  must still match their Zerone sources byte-for-byte.
+- CLI-guide acceptance additionally checks `bash -n` syntax, source product name preservation, explicit Universal
+  symlink direction, Feishu update re-link instructions, uninstall cleanup, idempotent linking, and the empty-source
+  no-match path.
 - The implementation plan retains repeated transformation code because the validation step independently recomputes
   the expected output; sharing the implementation under test would weaken that check.
 - Existing commits are not rewritten solely to normalize commit-message scopes. New commits use scoped subjects.
@@ -109,7 +113,10 @@ Run:
 ```bash
 python3 - <<'PY'
 from pathlib import Path
+import os
 import re
+import subprocess
+import tempfile
 
 skills = ("skill-market", "zhub-management", "jev-router", "obsidian-cli", "officecli", "opencli", "ego-browser", "feishu-cli")
 
@@ -134,8 +141,59 @@ translations = {
     ("zhub-management", "zh"): ('- "do you have zhub-management?"', '- "你是否有 zhub-management 技能？"'),
 }
 
+wrap_replacements = {
+    ("jev-router", "en"): (
+        '- Docker with Docker Compose installed (only needed when deploying a new Router instance; managing an existing one is not affected)',
+        '- Docker with Docker Compose installed (only needed when deploying a new Router instance;\n  managing an existing one is not affected)',
+    ),
+    ("officecli", "en"): (
+        'This installs all 11 skills: `officecli`, `officecli-docx`, `officecli-pptx`, `officecli-xlsx`, `officecli-academic-paper`, `officecli-pitch-deck`, `officecli-data-dashboard`, `officecli-financial-model`, `officecli-word-form`, `morph-ppt`, `morph-ppt-3d`.',
+        'This installs all 11 skills: `officecli`, `officecli-docx`, `officecli-pptx`, `officecli-xlsx`,\n`officecli-academic-paper`, `officecli-pitch-deck`, `officecli-data-dashboard`, `officecli-financial-model`,\n`officecli-word-form`, `morph-ppt`, `morph-ppt-3d`.',
+    ),
+    ("officecli", "zh"): (
+        '这将安装全部 11 个技能：`officecli`、`officecli-docx`、`officecli-pptx`、`officecli-xlsx`、`officecli-academic-paper`、`officecli-pitch-deck`、`officecli-data-dashboard`、`officecli-financial-model`、`officecli-word-form`、`morph-ppt`、`morph-ppt-3d`。',
+        '这将安装全部 11 个技能：`officecli`、`officecli-docx`、`officecli-pptx`、`officecli-xlsx`、\n`officecli-academic-paper`、`officecli-pitch-deck`、`officecli-data-dashboard`、`officecli-financial-model`、\n`officecli-word-form`、`morph-ppt`、`morph-ppt-3d`。',
+    ),
+    ("opencli", "en"): (
+        '1. Download the latest `opencli-extension-v{version}.zip` from the [Releases page](https://github.com/jackwener/OpenCLI/releases)',
+        '1. Download the latest `opencli-extension-v{version}.zip` from the\n   [Releases page](https://github.com/jackwener/OpenCLI/releases)',
+    ),
+}
+
 def normalize(text: str) -> str:
-    return re.sub(r"([、，。；：])\s+", r"\1", re.sub(r"\s+", " ", text)).strip()
+    return "\n".join(re.sub(r"[ \t]+", " ", line).rstrip() for line in text.strip().splitlines())
+
+assert normalize("- item\n\nParagraph") != normalize("- item Paragraph")
+
+def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> None:
+    assert "--agent universal" in output, f"Missing Universal target: {guide_path}"
+    assert "~/.config/agents/skills/" in output or '"$HOME"/.config/agents/skills/' in output, guide_path
+    assert "including InsightFlow" not in output and "包括 InsightFlow" not in output, guide_path
+    assert "~/.agents" in output, f"Missing agents path: {guide_path}"
+    if skill == "ego-browser":
+        assert "ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser" in output, guide_path
+        assert "rm -rf ~/.config/agents/skills/ego-browser" in output, guide_path
+        return
+    assert 'ln -s "$skill" "$HOME/.agents/skills/$name"' in output, guide_path
+    assert "Re-run the symlink loop in step 2" in output or "重新执行第 2 步中的符号链接循环" in output, guide_path
+    assert "rm -rf ~/.config/agents/skills/lark-*" in output, guide_path
+    install_block = bash_blocks(output)[1]
+    loop_setup = "mkdir -p ~/.agents/skills\n" + install_block[install_block.index("for skill"):]
+    with tempfile.TemporaryDirectory() as home:
+        source = Path(home) / ".config/agents/skills"
+        for name in ("lark-one", "lark-two", "unrelated"):
+            (source / name).mkdir(parents=True, exist_ok=True)
+        env = dict(os.environ, HOME=home)
+        subprocess.run(["bash", "-c", loop_setup], env=env, check=True)
+        subprocess.run(["bash", "-c", loop_setup], env=env, check=True)
+        target = Path(home) / ".agents/skills"
+        assert (target / "lark-one").resolve() == (source / "lark-one").resolve(), guide_path
+        assert (target / "lark-two").resolve() == (source / "lark-two").resolve(), guide_path
+        assert not (target / "unrelated").exists(), guide_path
+    with tempfile.TemporaryDirectory() as home:
+        (Path(home) / ".config/agents/skills").mkdir(parents=True)
+        subprocess.run(["bash", "-c", loop_setup], env=dict(os.environ, HOME=home), check=True)
+        assert not list((Path(home) / ".agents/skills").glob("lark-*")), guide_path
 
 targets = []
 for skill in skills:
@@ -144,16 +202,19 @@ for skill in skills:
         target = Path(f"awesome-skills/insightflow/{skill}/INSTALL-{lang}.md")
         output = target.read_text()
         targets.append(target)
+        for block in bash_blocks(output):
+            subprocess.run(["bash", "-n"], input=block, text=True, check=True)
         if skill in ("ego-browser", "feishu-cli"):
-            assert "--agent universal" in output, f"Missing Universal target: {target}"
-            assert "~/.config/agents/skills/" in output or '"$HOME"/.config/agents/skills/' in output, target
-            assert "including InsightFlow" not in output and "包括 InsightFlow" not in output, target
-            assert "~/.agents" in output, f"Missing agents path: {target}"
+            verify_cli_guide(skill, lang, output, target)
             continue
         expected = transform(source)
         if (skill, lang) in translations:
             old, new = translations[(skill, lang)]
             assert old in expected, f"Missing approved translation source: {target}"
+            expected = expected.replace(old, new)
+        if (skill, lang) in wrap_replacements:
+            old, new = wrap_replacements[(skill, lang)]
+            assert old in expected, f"Missing approved wrap source: {target}"
             expected = expected.replace(old, new)
         assert normalize(output) == normalize(expected), f"Unexpected transformation: {target}"
         assert bash_blocks(output) == bash_blocks(source), f"Changed bash commands: {target}"
@@ -170,11 +231,13 @@ Expected: `PASS: 16 InsightFlow guides satisfy standard and reviewed CLI rules`.
 
 - [ ] **Step 4: Review and commit only the new guides**
 
-Run `git diff --check` and `git diff --stat`. Expected: no whitespace errors and exactly 16 new files under
-`awesome-skills/insightflow/`.
+Stage the new guides, then run `git diff --cached --check` and `git diff --cached --stat`. Expected: no whitespace
+errors and exactly 16 new files under `awesome-skills/insightflow/`.
 
 ```bash
 git add awesome-skills/insightflow
+git diff --cached --check
+git diff --cached --stat
 git commit -m "docs(insightflow): add Agent-Ready installation guides"
 ```
 
@@ -322,12 +385,14 @@ Do not change the Agent-Ready table or skill-list tables.
 
 - [ ] **Step 3: Run the complete acceptance check**
 
-Run:
+Rerun Task 1 Step 3 unchanged first; it owns guide transformation, Bash syntax, and CLI behavior acceptance.
+Then run this branch-level check:
 
 ```bash
 python3 - <<'PY'
 from pathlib import Path
 import re
+import subprocess
 
 skills = ("skill-market", "zhub-management", "jev-router", "obsidian-cli", "officecli", "opencli", "ego-browser", "feishu-cli")
 for name in ("README.md", "README-zh.md"):
@@ -346,6 +411,15 @@ for skill in skills:
             output = guide.read_text()
             assert "--agent universal" in output, guide
             assert "~/.config/agents/skills/" in output or '"$HOME"/.config/agents/skills/' in output, guide
+            for block in extract(output):
+                subprocess.run(["bash", "-n"], input=block, text=True, check=True)
+            if skill == "ego-browser":
+                assert "ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser" in output, guide
+                assert "rm -rf ~/.config/agents/skills/ego-browser" in output, guide
+            else:
+                assert 'ln -s "$skill" "$HOME/.agents/skills/$name"' in output, guide
+                assert "Re-run the symlink loop in step 2" in output or "重新执行第 2 步中的符号链接循环" in output, guide
+                assert "rm -rf ~/.config/agents/skills/lark-*" in output, guide
         else:
             assert extract(guide.read_text()) == extract(source.read_text()), guide
         intro = Path(f"awesome-skills/introductions/{lang}/{skill}.md")
