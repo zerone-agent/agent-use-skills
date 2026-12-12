@@ -35,7 +35,7 @@ Feishu CLI 支持以下 AI 编辑器和平台：
 - [InsightFlow](../../insightflow/feishu-cli/INSTALL-zh.md)
 - [Qoder](../../qoder/feishu-cli/INSTALL-zh.md)
 
-技能经官方 `npx skills add` 通道安装（自动探测已安装的 Agent CLI）；`lark-cli` 属机器级依赖，与宿主平台无关。上述七个平台均已通过验证。
+技能经官方 `npx skills add` 通道安装（自动探测已安装的 Agent CLI）；`lark-cli` 属机器级依赖，与宿主平台无关。
 
 ---
 了解更多信息，请访问：[GitHub - larksuite/cli](https://github.com/larksuite/cli)
