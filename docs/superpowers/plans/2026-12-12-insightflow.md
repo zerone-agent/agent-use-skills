@@ -35,6 +35,8 @@ exist, then run repository-wide scope and content checks.
 - The original exact-transformation rule is superseded for `ego-browser` and `feishu-cli`. Those guides use
   `npx skills add ... --agent universal -y -g` and explicit symlinks from `~/.config/agents/skills/` to
   `~/.agents/skills/`; the Feishu guide also reruns its link loop after updates.
+- Standard-guide acceptance applies the approved Chinese translations and normalizes whitespace, including
+  line-wrapped Chinese punctuation. Fenced Bash blocks must still match their Zerone sources byte-for-byte.
 - The implementation plan retains repeated transformation code because the validation step independently recomputes
   the expected output; sharing the implementation under test would weaken that check.
 - Existing commits are not rewritten solely to normalize commit-message scopes. New commits use scoped subjects.
@@ -77,9 +79,11 @@ PY
 
 Expected: FAIL with an assertion listing all 16 missing guides.
 
-- [ ] **Step 2: Create all 16 guides with the exact transformation**
+- [ ] **Step 2: Create all 16 guides using the base transformation and reviewed exceptions**
 
-For each source/target pair, read the source and write the target using this deterministic transformation.
+For each source/target pair, read the source and apply this base transformation. Then apply the approved Chinese
+translations and line wrapping described in the acceptance checks below. For `ego-browser` and `feishu-cli`, use the
+Universal-target and explicit-symlink commands instead of preserving the original CLI installer commands.
 Use file-writing tools for the new Markdown files; do not alter the sources.
 
 ```python
@@ -95,8 +99,8 @@ def transform(source: str) -> str:
 
 This produces, for example, `# Installing Zerone Hub Management for InsightFlow`, while retaining `@zerone-agent/zhub`,
 `https://github.com/zerone-agents/agent-hub`, and `https://github.com/Zerone-Agent/agent-use-skills` unchanged.
-In `ego-browser` and `feishu-cli`, the installer prose names InsightFlow instead of Zerone;
-all installer commands remain byte-for-byte identical.
+The 12 standard guides retain their source Bash blocks byte-for-byte. The two reviewed CLI-based guides intentionally
+replace those installer commands with `--agent universal` and explicit symlink steps.
 
 - [ ] **Step 3: Verify guide count, transformation, commands, and preserved names**
 
@@ -121,6 +125,18 @@ def transform(source: str) -> str:
 def bash_blocks(text: str) -> list[str]:
     return re.findall(r"```bash\n(.*?)```", text, re.DOTALL)
 
+translations = {
+    ("jev-router", "zh"): ('- "do you have jev-router?"', '- "你是否有 jev-router 技能？"'),
+    ("obsidian-cli", "zh"): ('- "Read my daily note"\n- "Search my vault for meeting notes"\n- "do you have obsidian-cli?"', '- "读取我的每日笔记"\n- "在我的笔记库中搜索会议笔记"\n- "你是否有 obsidian-cli 技能？"'),
+    ("officecli", "zh"): ('- "do you have officecli?"', '- "你是否有 officecli 技能？"'),
+    ("opencli", "zh"): ('- "do you have opencli-browser?"\n- "do you have opencli-explorer?"', '- "你是否有 opencli-browser 技能？"\n- "你是否有 opencli-explorer 技能？"'),
+    ("skill-market", "zh"): ('- "do you have skill-market?"', '- "你是否有 skill-market 技能？"'),
+    ("zhub-management", "zh"): ('- "do you have zhub-management?"', '- "你是否有 zhub-management 技能？"'),
+}
+
+def normalize(text: str) -> str:
+    return re.sub(r"([、，。；：])\s+", r"\1", re.sub(r"\s+", " ", text)).strip()
+
 targets = []
 for skill in skills:
     for lang in ("en", "zh"):
@@ -134,7 +150,12 @@ for skill in skills:
             assert "including InsightFlow" not in output and "包括 InsightFlow" not in output, target
             assert "~/.agents" in output, f"Missing agents path: {target}"
             continue
-        assert output == transform(source), f"Unexpected transformation: {target}"
+        expected = transform(source)
+        if (skill, lang) in translations:
+            old, new = translations[(skill, lang)]
+            assert old in expected, f"Missing approved translation source: {target}"
+            expected = expected.replace(old, new)
+        assert normalize(output) == normalize(expected), f"Unexpected transformation: {target}"
         assert bash_blocks(output) == bash_blocks(source), f"Changed bash commands: {target}"
         assert "www.zerone.run" not in output, f"Wrong prerequisite URL: {target}"
         scrubbed = output.replace("Zerone Hub Management", "").replace("https://github.com/Zerone-Agent/", "")

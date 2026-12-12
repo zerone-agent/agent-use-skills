@@ -35,7 +35,8 @@ Feishu CLI supports the following AI editors and platforms:
 - [InsightFlow](../../insightflow/feishu-cli/INSTALL-en.md)
 - [Qoder](../../qoder/feishu-cli/INSTALL-en.md)
 
-Skills are installed through the official `npx skills add` channel, which detects installed agent CLIs; `lark-cli` is a machine-level dependency independent of the host platform.
+Skills are installed through the official `npx skills add` channel, which detects installed agent CLIs;
+`lark-cli` is a machine-level dependency independent of the host platform.
 
 ---
 For more information, visit: [GitHub - larksuite/cli](https://github.com/larksuite/cli)
