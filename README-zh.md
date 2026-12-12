@@ -114,6 +114,30 @@ AgentUse Skills 支持以下 AI Agent 框架：
 | **[colleague-skill](awesome-skills/introductions/zh/colleague-skill.md)** | 将同事"蒸馏"为 AI Skill，通过自动采集飞书/钉钉数据生成数字化同事。 | 🔍 待验证 |
 | **[feishu-cli](awesome-skills/introductions/zh/feishu-cli.md)** | 飞书官方 CLI（lark-cli）配套 26 个 AI Agent Skills 与 200+ 命令、覆盖 18 个业务域——Bot/User 双身份、钥匙串凭证存储、三层命令体系。 | ✅ 已验证 |
 
+<!-- BEGIN GENERATED FINANCE SKILLS -->
+## 💹 金融投研
+
+### 综合投研
+
+| 技能名称 | 描述 | 状态 |
+| :--- | :--- | :--- |
+| **[中国金融数据](awesome-skills/introductions/zh/cn-finance-data.md)** | 通过 Tushare Pro 获取覆盖 A 股、港股、美股、基金、期货和债券的中国金融市场数据。 | 🔍 待验证 |
+| **[市场热点分析](awesome-skills/introductions/zh/doubao-market-hotspot.md)** | 围绕宏观、政策、监管、地缘和产业事件，分析其对公司经营、行业格局与市场定价的影响。 | 🔍 待验证 |
+| **[投研报告生成](awesome-skills/introductions/zh/equity-research-report-cn.md)** | 生成机构风格的股票、固收、策略、行业、衍生品、ETF 与量化投研报告。 | 🔍 待验证 |
+| **[首次覆盖研报](awesome-skills/introductions/zh/initiating-coverage.md)** | 通过公司研究、财务建模、估值分析、图表生成和报告组装五步创建首次覆盖研报。 | 🔍 待验证 |
+| **[投资备忘录](awesome-skills/introductions/zh/investment-memo.md)** | 生成结构化的投资分析、交易提案或主题备忘录，并支持 DOCX 与 PDF 输出。 | 🔍 待验证 |
+| **[市场盘前盘后简报](awesome-skills/introductions/zh/market-briefing.md)** | 生成指定市场的盘前、盘中、盘后与区间简报，并支持晨会和跨市场概览。 | 🔍 待验证 |
+| **[证券研报生成](awesome-skills/introductions/zh/stock-research-report-cn.md)** | 生成券商风格的个股研究、行业跟踪与投资简报，支持国内和国际模板。 | 🔍 待验证 |
+
+### 公司研究
+
+| 技能名称 | 描述 | 状态 |
+| :--- | :--- | :--- |
+| **[DCF 估值建模](awesome-skills/introductions/zh/cashflow-valuation.md)** | 使用自由现金流预测、终值计算和敏感性分析完成 DCF 企业估值。 | 🔍 待验证 |
+| **[调研会议准备](awesome-skills/introductions/zh/dd-meeting-prep.md)** | 为管理层沟通、专家访谈、客户回访和顾问会议准备针对性问题与红旗清单。 | 🔍 待验证 |
+| **[公告解读](awesome-skills/introductions/zh/doubao-announcement-analysis.md)** | 解读上市公司公告，说明披露事项发生了什么以及可能如何影响公司。 | 🔍 待验证 |
+<!-- END GENERATED FINANCE SKILLS -->
+
 ## 🛠️ 技能开发与贡献
 
 如果您想贡献新的技能或改进现有技能：
