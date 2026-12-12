@@ -1,3 +1,4 @@
 .agent
 .zerone
 .DS_Store
+.worktrees/
