@@ -136,6 +136,21 @@ AgentUse Skills 支持以下 AI Agent 框架：
 | **[DCF 估值建模](awesome-skills/introductions/zh/cashflow-valuation.md)** | 使用自由现金流预测、终值计算和敏感性分析完成 DCF 企业估值。 | 🔍 待验证 |
 | **[调研会议准备](awesome-skills/introductions/zh/dd-meeting-prep.md)** | 为管理层沟通、专家访谈、客户回访和顾问会议准备针对性问题与红旗清单。 | 🔍 待验证 |
 | **[公告解读](awesome-skills/introductions/zh/doubao-announcement-analysis.md)** | 解读上市公司公告，说明披露事项发生了什么以及可能如何影响公司。 | 🔍 待验证 |
+| **[个股日报](awesome-skills/introductions/zh/doubao-daily-stock.md)** | 为单一上市股票生成当日或近期个股日报，覆盖行情、资金、新闻、技术面、预期与风险。 | 🔍 待验证 |
+| **[业绩分析](awesome-skills/introductions/zh/doubao-earnings-analysis.md)** | 解读 A 股、港股、美股及中概股财报，分析业绩变化、预期差与可持续性。 | 🔍 待验证 |
+| **[估值建模](awesome-skills/introductions/zh/doubao-finance-model-builder.md)** | 搭建三表预测、DCF、反向 DCF、LBO 和可比公司估值模型。 | 🔍 待验证 |
+| **[个股研究](awesome-skills/introductions/zh/doubao-public-company-analysis.md)** | 分析单一上市公司的商业模式、竞争地位、财务质量、估值与风险。 | 🔍 待验证 |
+| **[股票财报点评](awesome-skills/introductions/zh/equity-earnings-review.md)** | 生成卖方风格的季度或年度财报点评，覆盖预期差、指引、预测调整与估值更新。 | 🔍 待验证 |
+| **[财报解读师](awesome-skills/introductions/zh/financial-report-reader.md)** | 深度解读利润表、资产负债表与现金流量表，并检测跨表异常与现金流质量风险。 | 🔍 待验证 |
+| **[多股对比](awesome-skills/introductions/zh/multi-stock-comparison.md)** | 比较两家或多家公司的经营、财务、估值、相对价值与组合适配性。 | 🔍 待验证 |
+| **[公司一页纸](awesome-skills/introductions/zh/pai-company-one-pager.md)** | 用一页纸讲清上市公司如何赚钱、近期变化、经营质量、核心逻辑、验证点与风险。 | 🔍 待验证 |
+| **[SaaS 财务分析](awesome-skills/introductions/zh/saas-analyzer.md)** | 根据收入与客户数据计算 ARR、留存率、单位经济性并评估 SaaS 业务健康度。 | 🔍 待验证 |
+
+### 行业赛道
+
+| 技能名称 | 描述 | 状态 |
+| :--- | :--- | :--- |
+| **[大宗商品研究](awesome-skills/introductions/zh/commodity-research-outlook.md)** | 撰写能源、金属与农产品领域的卖方大宗商品研究与展望报告。 | 🔍 待验证 |
 <!-- END GENERATED FINANCE SKILLS -->
 
 ## 🛠️ 技能开发与贡献
