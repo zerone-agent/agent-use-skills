@@ -201,6 +201,21 @@ Each framework provides its own skill loading mechanism. Please refer to the ins
 | **[Private Company Assessment](awesome-skills/introductions/en/doubao-private-company.md)** | An early-stage and private-market investment assessment skill covering business quality, risks, and diligence gaps. | 🔍 Pending Verification |
 | **[Fundraising BP Planner](awesome-skills/introductions/en/fundraising-bp-planner.md)** | A six-module fundraising business-plan outline with evidence and visualization guidance. | 🔍 Pending Verification |
 | **[Investment Committee Memo](awesome-skills/introductions/en/ic-memo.md)** | An investment committee memo generator that synthesizes diligence, financial analysis, deal terms, and recommendation. | 🔍 Pending Verification |
+| **[Merger Model](awesome-skills/introductions/en/merger-model.md)** | An M&A modeling skill for accretion/dilution, synergy sensitivity, and purchase-price allocation. | 🔍 Pending Verification |
+| **[Primary Market Research](awesome-skills/introductions/en/primary-market-research.md)** | A PE/VC industry research and deal-thesis report generator. | 🔍 Pending Verification |
+
+### Compliance & Risk
+
+| Skill Name | Description | Status |
+| :--- | :--- | :--- |
+| **[Credit Risk Scoring](awesome-skills/introductions/en/algo-risk-credit.md)** | A credit-scoring skill for default-risk assessment, scorecards, and lending analysis. | 🔍 Pending Verification |
+| **[Compliance Review Planner](awesome-skills/introductions/en/compliance-review-planner.md)** | A scenario-specific compliance checklist generator with legal basis, risk ratings, and remediation steps. | 🔍 Pending Verification |
+| **[KYC Document Parser](awesome-skills/introductions/en/kyc-doc-parse.md)** | A KYC onboarding parser that extracts identity, ownership, control, funds, and document fields. | 🔍 Pending Verification |
+| **[KYC Rules Engine](awesome-skills/introductions/en/kyc-rules.md)** | A KYC/AML rules engine that scores parsed records with cited outcomes and escalation flags. | 🔍 Pending Verification |
+| **[Reinsurance Program Manager](awesome-skills/introductions/en/managing-reinsurance-programs.md)** | A reinsurance analysis skill covering cessions, pricing, counterparty credit, and program design. | 🔍 Pending Verification |
+| **[Trade Finance Instruments](awesome-skills/introductions/en/managing-trade-finance-instruments.md)** | A trade-finance skill for letters of credit, acceptances, collections, and document risk. | 🔍 Pending Verification |
+| **[Trade Surveillance](awesome-skills/introductions/en/managing-trade-surveillance.md)** | A trade-surveillance skill for manipulation, insider trading, and best-execution review. | 🔍 Pending Verification |
+| **[Terms of Service Risk Checker](awesome-skills/introductions/en/tos-risk-checker.md)** | A consumer-focused audit skill for terms of service, user agreements, and privacy policies. | 🔍 Pending Verification |
 
 <!-- END GENERATED FINANCE SKILLS -->
 
