@@ -166,6 +166,21 @@ Each framework provides its own skill loading mechanism. Please refer to the ins
 | **[Tokenized Securities Info](awesome-skills/introductions/en/binance-tokenized-securities-info.md)** | A market-data skill for Ondo tokenized U.S. equities on Binance Web3. | 🔍 Pending Verification |
 | **[Stock Screening](awesome-skills/introductions/en/doubao-stock-screening.md)** | A stock-screening skill that applies business, financial, and market criteria and explains the results. | 🔍 Pending Verification |
 | **[Equity Technical Analysis](awesome-skills/introductions/en/equity-technical-analysis.md)** | A reproducible technical-analysis skill for diagnostics, condition screens, and post-signal studies. | 🔍 Pending Verification |
+| **[Interactive Brokers CLI](awesome-skills/introductions/en/ibkr-cli.md)** | An operational skill for Interactive Brokers through IB Gateway or TWS and the ibkr-cli command line. | 🔍 Pending Verification |
+| **[QMT Credit Margin Bridge](awesome-skills/introductions/en/qmt-bridge-credit-margin.md)** | A margin-account inspection skill for collateral, available margin, and credit-trading state through QMT Bridge. | 🔍 Pending Verification |
+| **[Quant Research](awesome-skills/introductions/en/quant-research.md)** | A reproducible research skill for factor, event, and portfolio studies with point-in-time data and out-of-sample controls. | 🔍 Pending Verification |
+| **[Stock Technical Analysis](awesome-skills/introductions/en/stock-tech-analysis.md)** | A technical-analysis skill that calculates common indicators from OHLCV data and summarizes bullish and bearish signals. | 🔍 Pending Verification |
+| **[A-Share Quant Stock Picker](awesome-skills/introductions/en/stockaskill.md)** | A multi-market stock-selection and portfolio-research engine for A-shares, Hong Kong, U.S. equities, and ETFs. | 🔍 Pending Verification |
+| **[Value Investing Scorer](awesome-skills/introductions/en/value-invest-scorer.md)** | A structured value-investing scorecard for moat, management, financial health, valuation, and margin of safety. | 🔍 Pending Verification |
+
+### Fund & Asset Allocation
+
+| Skill Name | Description | Status |
+| :--- | :--- | :--- |
+| **[Fund NAV Calculator](awesome-skills/introductions/en/calculating-net-asset-value.md)** | A fund NAV workflow covering security pricing, accruals, expense allocation, and reconciliation. | 🔍 Pending Verification |
+| **[Wealth Planning](awesome-skills/introductions/en/doubao-wealth-planning.md)** | A household wealth-planning skill for cash flow, protection, education, retirement, and annual reviews. | 🔍 Pending Verification |
+| **[Fund & ETF Research](awesome-skills/introductions/en/fund-etf-research.md)** | A fund and ETF research skill covering share classes, fees, tracking, holdings overlap, liquidity, and style. | 🔍 Pending Verification |
+| **[Fund Risk Analyzer](awesome-skills/introductions/en/fund-risk-analyzer.md)** | A fund risk comparison skill for returns, drawdowns, Sharpe ratios, and correlations from NAV data. | 🔍 Pending Verification |
 
 <!-- END GENERATED FINANCE SKILLS -->
 

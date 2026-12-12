@@ -166,6 +166,21 @@ AgentUse Skills 支持以下 AI Agent 框架：
 | **[代币化证券信息](awesome-skills/introductions/zh/binance-tokenized-securities-info.md)** | 查询 Binance Web3 上 Ondo 代币化美股的元数据、状态与链上行情。 | 🔍 待验证 |
 | **[选股工具](awesome-skills/introductions/zh/doubao-stock-screening.md)** | 按业务、财务指标和其他条件筛选上市公司，并解释入选原因与排序。 | 🔍 待验证 |
 | **[股票技术分析](awesome-skills/introductions/zh/equity-technical-analysis.md)** | 对单只股票或股票池执行可复算的技术诊断、条件筛选和信号研究。 | 🔍 待验证 |
+| **[盈透证券交易](awesome-skills/introductions/zh/ibkr-cli.md)** | 通过 IB Gateway 或 TWS 与 ibkr-cli 操作盈透证券账户、行情、订单和资金。 | 🔍 待验证 |
+| **[两融信用账户](awesome-skills/introductions/zh/qmt-bridge-credit-margin.md)** | 通过 QMT Bridge 查询融资融券账户、担保品、可用保证金与信用交易状态。 | 🔍 待验证 |
+| **[量化研究](awesome-skills/introductions/zh/quant-research.md)** | 把明确研究假设转成可复现的因子、事件或组合回测，并控制样本外与版本。 | 🔍 待验证 |
+| **[股票技术分析](awesome-skills/introductions/zh/stock-tech-analysis.md)** | 从 OHLCV 数据计算常见技术指标，并生成多空信号与综合研判。 | 🔍 待验证 |
+| **[A 股量化选股引擎](awesome-skills/introductions/zh/stockaskill.md)** | 支持 A 股、港股、美股和 ETF 的选股、组合构建、回测与论点跟踪。 | 🔍 待验证 |
+| **[价值投资评分](awesome-skills/introductions/zh/value-invest-scorer.md)** | 从护城河、管理层、财务健康和估值四个维度进行价值投资评分。 | 🔍 待验证 |
+
+### 基金与资产配置
+
+| 技能名称 | 描述 | 状态 |
+| :--- | :--- | :--- |
+| **[基金净值计算](awesome-skills/introductions/zh/calculating-net-asset-value.md)** | 构建基金 NAV 计算流程，覆盖证券定价、应计、费用分摊与对账。 | 🔍 待验证 |
+| **[财富规划](awesome-skills/introductions/zh/doubao-wealth-planning.md)** | 为个人或家庭制定现金流、保障、教育、养老与年度财富规划。 | 🔍 待验证 |
+| **[基金 ETF 研究](awesome-skills/introductions/zh/fund-etf-research.md)** | 研究公募基金和 ETF 的产品、份额、费率、跟踪、持仓穿透与风格暴露。 | 🔍 待验证 |
+| **[基金风险分析](awesome-skills/introductions/zh/fund-risk-analyzer.md)** | 根据净值数据对比基金收益、最大回撤、夏普比率与相关性。 | 🔍 待验证 |
 
 <!-- END GENERATED FINANCE SKILLS -->
 

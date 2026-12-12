@@ -1,0 +1,54 @@
+# Installing Value Investing Scorer for Zerone
+
+## Prerequisites
+
+- Zerone installed
+- Git installed
+- Dependency note: Requires financial statements, disclosures, and valuation data; the scoring workflow
+- Dependency note:   needs no external API.
+
+## Installation Steps
+
+### 1. Clone agent-use-skills
+
+```bash
+git clone https://github.com/Zerone-Agent/agent-use-skills.git ~/.agents/agent-use-skills
+```
+
+If you already have the repository, run `git pull` inside it instead.
+
+### 2. Symlink the skill
+
+```bash
+mkdir -p ~/.agents/skills
+rm -rf ~/.agents/skills/value-invest-scorer
+ln -s ~/.agents/agent-use-skills/awesome-skills/skills/value-invest-scorer ~/.agents/skills/value-invest-scorer
+```
+
+### 3. Verify installation
+
+Restart Zerone, then ask:
+
+- "Score this company with the value-investing framework."
+- "do you have value-invest-scorer?"
+
+If the skill is installed successfully, Zerone can discover and invoke it.
+
+## Updating
+
+```bash
+cd ~/.agents/agent-use-skills
+git pull
+```
+
+## Uninstallation
+
+Remove only the link to this skill:
+
+```bash
+rm -rf ~/.agents/skills/value-invest-scorer
+```
+
+## Getting Help
+
+- Report issues: https://github.com/Zerone-Agent/agent-use-skills/issues
