@@ -151,6 +151,22 @@ AgentUse Skills 支持以下 AI Agent 框架：
 | 技能名称 | 描述 | 状态 |
 | :--- | :--- | :--- |
 | **[大宗商品研究](awesome-skills/introductions/zh/commodity-research-outlook.md)** | 撰写能源、金属与农产品领域的卖方大宗商品研究与展望报告。 | 🔍 待验证 |
+| **[板块热度分析](awesome-skills/introductions/zh/doubao-finance-sector.md)** | 识别股票市场板块，分析异动归因、热度、持续性、主线与产业传导。 | 🔍 待验证 |
+| **[行业分析报告](awesome-skills/introductions/zh/doubao-industry-analysis.md)** | 研究中长期行业基本面、市场空间、竞争格局、政策技术与商业化路径。 | 🔍 待验证 |
+| **[行业分析](awesome-skills/introductions/zh/industry-analysis.md)** | 回答中文行业基本面问题，覆盖定义、价值链、周期、竞争与投资切入点。 | 🔍 待验证 |
+| **[市场洞察报告](awesome-skills/introductions/zh/market-insight-report.md)** | 生成具有咨询公司视觉风格的数据驱动市场洞察报告。 | 🔍 待验证 |
+| **[行业一页纸](awesome-skills/introductions/zh/pai-industry-one-pager.md)** | 用一页纸说明行业边界、产业链、利润来源、竞争格局、代表公司与风险。 | 🔍 待验证 |
+
+### 投资策略
+
+| 技能名称 | 描述 | 状态 |
+| :--- | :--- | :--- |
+| **[金融情绪分析](awesome-skills/introductions/zh/alphaear-sentiment.md)** | 使用 FinBERT 或大语言模型分析金融文本的情绪方向与分数。 | 🔍 待验证 |
+| **[美国国会股票交易](awesome-skills/introductions/zh/apify-congress-stock-trades-api.md)** | 通过 Apify Actor 获取美国国会股票交易与财务披露的结构化数据。 | 🔍 待验证 |
+| **[代币化证券信息](awesome-skills/introductions/zh/binance-tokenized-securities-info.md)** | 查询 Binance Web3 上 Ondo 代币化美股的元数据、状态与链上行情。 | 🔍 待验证 |
+| **[选股工具](awesome-skills/introductions/zh/doubao-stock-screening.md)** | 按业务、财务指标和其他条件筛选上市公司，并解释入选原因与排序。 | 🔍 待验证 |
+| **[股票技术分析](awesome-skills/introductions/zh/equity-technical-analysis.md)** | 对单只股票或股票池执行可复算的技术诊断、条件筛选和信号研究。 | 🔍 待验证 |
+
 <!-- END GENERATED FINANCE SKILLS -->
 
 ## 🛠️ 技能开发与贡献

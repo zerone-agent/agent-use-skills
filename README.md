@@ -151,6 +151,22 @@ Each framework provides its own skill loading mechanism. Please refer to the ins
 | Skill Name | Description | Status |
 | :--- | :--- | :--- |
 | **[Commodity Research Outlook](awesome-skills/introductions/en/commodity-research-outlook.md)** | A sell-side commodity research and outlook skill covering energy, metals, and agriculture. | 🔍 Pending Verification |
+| **[Sector Heat Analysis](awesome-skills/introductions/en/doubao-finance-sector.md)** | A sector-analysis skill for identification, heat, internal structure, catalysts, persistence, and value-chain transmission. | 🔍 Pending Verification |
+| **[Industry Analysis Report](awesome-skills/introductions/en/doubao-industry-analysis.md)** | A medium-term industry research skill covering market size, profit pools, competition, policy, technology, and commercialization. | 🔍 Pending Verification |
+| **[Industry Analysis](awesome-skills/introductions/en/industry-analysis.md)** | A Chinese industry-fundamentals skill spanning definitions, value chains, cycles, competition, and entry opportunities. | 🔍 Pending Verification |
+| **[Market Insight Report](awesome-skills/introductions/en/market-insight-report.md)** | A consulting-style, data-driven market insight report generator for executives and strategy teams. | 🔍 Pending Verification |
+| **[Industry One-Pager](awesome-skills/introductions/en/pai-industry-one-pager.md)** | A one-page industry summary covering boundaries, value chain, economics, competition, leaders, and risks. | 🔍 Pending Verification |
+
+### Investment Strategy
+
+| Skill Name | Description | Status |
+| :--- | :--- | :--- |
+| **[Finance Sentiment Analyzer](awesome-skills/introductions/en/alphaear-sentiment.md)** | A financial-text sentiment classifier powered by FinBERT or an LLM workflow. | 🔍 Pending Verification |
+| **[Congress Stock Trades API](awesome-skills/introductions/en/apify-congress-stock-trades-api.md)** | A structured-data skill for U.S. congressional stock trades and financial disclosures through Apify. | 🔍 Pending Verification |
+| **[Tokenized Securities Info](awesome-skills/introductions/en/binance-tokenized-securities-info.md)** | A market-data skill for Ondo tokenized U.S. equities on Binance Web3. | 🔍 Pending Verification |
+| **[Stock Screening](awesome-skills/introductions/en/doubao-stock-screening.md)** | A stock-screening skill that applies business, financial, and market criteria and explains the results. | 🔍 Pending Verification |
+| **[Equity Technical Analysis](awesome-skills/introductions/en/equity-technical-analysis.md)** | A reproducible technical-analysis skill for diagnostics, condition screens, and post-signal studies. | 🔍 Pending Verification |
+
 <!-- END GENERATED FINANCE SKILLS -->
 
 ## 🛠️ Skill Development & Contribution

@@ -1,0 +1,53 @@
+# Installing Market Insight Report for Zerone
+
+## Prerequisites
+
+- Zerone installed
+- Git installed
+- Dependency note: Requires market, consumer, and competitive data plus PDF, DOCX, or PPTX rendering tools.
+
+## Installation Steps
+
+### 1. Clone agent-use-skills
+
+```bash
+git clone https://github.com/Zerone-Agent/agent-use-skills.git ~/.agents/agent-use-skills
+```
+
+If you already have the repository, run `git pull` inside it instead.
+
+### 2. Symlink the skill
+
+```bash
+mkdir -p ~/.agents/skills
+rm -rf ~/.agents/skills/market-insight-report
+ln -s ~/.agents/agent-use-skills/awesome-skills/skills/market-insight-report ~/.agents/skills/market-insight-report
+```
+
+### 3. Verify installation
+
+Restart Zerone, then ask:
+
+- "Create a market insight report for an executive audience."
+- "do you have market-insight-report?"
+
+If the skill is installed successfully, Zerone can discover and invoke it.
+
+## Updating
+
+```bash
+cd ~/.agents/agent-use-skills
+git pull
+```
+
+## Uninstallation
+
+Remove only the link to this skill:
+
+```bash
+rm -rf ~/.agents/skills/market-insight-report
+```
+
+## Getting Help
+
+- Report issues: https://github.com/Zerone-Agent/agent-use-skills/issues
