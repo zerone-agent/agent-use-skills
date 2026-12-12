@@ -1,0 +1,309 @@
+# InsightFlow Platform Support Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Add bilingual InsightFlow installation support for the eight current Agent-Ready skills and expose it through skill introductions and both README framework lists.
+
+**Architecture:** Treat each existing Zerone guide as the source of truth and create a parallel `awesome-skills/insightflow/` documentation tree. Apply a deterministic platform-name transformation while preserving product names, upstream repositories, packages, commands, and `~/.agents/skills/` paths. Add navigation links only after their targets exist, then run repository-wide scope and content checks.
+
+**Tech Stack:** Markdown, Python 3 standard library for read-only validation, Git.
+
+## Global Constraints
+
+- First batch is exactly `skill-market`, `zhub-management`, `jev-router`, `obsidian-cli`, `officecli`, `opencli`, `ego-browser`, and `feishu-cli`.
+- Create exactly 16 installation guides under `awesome-skills/insightflow/`.
+- Use `~/.agents/skills/<skill-name>/` and the same symlink-based installation commands as each Zerone source guide.
+- Replace platform references to Zerone with InsightFlow, but preserve the product name `Zerone Hub Management` and upstream `Zerone-Agent` GitHub organization.
+- Do not invent an InsightFlow website: replace `[Zerone](https://www.zerone.run/)` prerequisites with plain `InsightFlow` text.
+- Do not modify skill bodies, `agent-ready/`, other platform guides, or non-first-batch introductions.
+- Keep bilingual file structures parallel and put the InsightFlow link immediately after the existing Zerone link.
+- Add `InsightFlow` immediately after `Zerone` in both README framework lists.
+
+---
+
+### Task 1: Create the InsightFlow Installation Guides
+
+**Files:**
+- Create: `awesome-skills/insightflow/skill-market/INSTALL-en.md` and `INSTALL-zh.md`
+- Create: `awesome-skills/insightflow/zhub-management/INSTALL-en.md` and `INSTALL-zh.md`
+- Create: `awesome-skills/insightflow/jev-router/INSTALL-en.md` and `INSTALL-zh.md`
+- Create: `awesome-skills/insightflow/obsidian-cli/INSTALL-en.md` and `INSTALL-zh.md`
+- Create: `awesome-skills/insightflow/officecli/INSTALL-en.md` and `INSTALL-zh.md`
+- Create: `awesome-skills/insightflow/opencli/INSTALL-en.md` and `INSTALL-zh.md`
+- Create: `awesome-skills/insightflow/ego-browser/INSTALL-en.md` and `INSTALL-zh.md`
+- Create: `awesome-skills/insightflow/feishu-cli/INSTALL-en.md` and `INSTALL-zh.md`
+- Consume: the corresponding 16 files under `awesome-skills/zerone/<skill-name>/`
+
+**Interfaces:**
+- Consumes: existing Zerone Markdown guides as read-only sources.
+- Produces: `awesome-skills/insightflow/{skill-name}/INSTALL-{lang}.md`, where `skill-name` is one of the eight names above and `lang` is `en` or `zh`.
+
+- [ ] **Step 1: Run the missing-guide preflight and verify it fails**
+
+Run:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+
+skills = ("skill-market", "zhub-management", "jev-router", "obsidian-cli", "officecli", "opencli", "ego-browser", "feishu-cli")
+missing = [path for skill in skills for lang in ("en", "zh") if not (path := Path(f"awesome-skills/insightflow/{skill}/INSTALL-{lang}.md")).is_file()]
+assert not missing, "Missing guides:\n" + "\n".join(map(str, missing))
+PY
+```
+
+Expected: FAIL with an assertion listing all 16 missing guides.
+
+- [ ] **Step 2: Create all 16 guides with the exact transformation**
+
+For each source/target pair, read the source and write the target using this deterministic transformation. Use file-writing tools for the new Markdown files; do not alter the sources.
+
+```python
+def transform(source: str) -> str:
+    product_token = "@@INSIGHTFLOW_PRESERVE_PRODUCT@@"
+    upstream_token = "@@INSIGHTFLOW_PRESERVE_UPSTREAM@@"
+    text = source.replace("[Zerone](https://www.zerone.run/)", "InsightFlow")
+    text = text.replace("Zerone Hub Management", product_token)
+    text = text.replace("https://github.com/Zerone-Agent/", upstream_token)
+    text = text.replace("Zerone", "InsightFlow")
+    return text.replace(product_token, "Zerone Hub Management").replace(upstream_token, "https://github.com/Zerone-Agent/")
+```
+
+This produces, for example, `# Installing Zerone Hub Management for InsightFlow`, while retaining `@zerone-agent/zhub`, `https://github.com/zerone-agents/agent-hub`, and `https://github.com/Zerone-Agent/agent-use-skills` unchanged. In `ego-browser` and `feishu-cli`, the installer prose names InsightFlow instead of Zerone; all installer commands remain byte-for-byte identical.
+
+- [ ] **Step 3: Verify guide count, transformation, commands, and preserved names**
+
+Run:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+import re
+
+skills = ("skill-market", "zhub-management", "jev-router", "obsidian-cli", "officecli", "opencli", "ego-browser", "feishu-cli")
+
+def transform(source: str) -> str:
+    product_token = "@@INSIGHTFLOW_PRESERVE_PRODUCT@@"
+    upstream_token = "@@INSIGHTFLOW_PRESERVE_UPSTREAM@@"
+    text = source.replace("[Zerone](https://www.zerone.run/)", "InsightFlow")
+    text = text.replace("Zerone Hub Management", product_token)
+    text = text.replace("https://github.com/Zerone-Agent/", upstream_token)
+    text = text.replace("Zerone", "InsightFlow")
+    return text.replace(product_token, "Zerone Hub Management").replace(upstream_token, "https://github.com/Zerone-Agent/")
+
+def bash_blocks(text: str) -> list[str]:
+    return re.findall(r"```bash\n(.*?)```", text, re.DOTALL)
+
+targets = []
+for skill in skills:
+    for lang in ("en", "zh"):
+        source = Path(f"awesome-skills/zerone/{skill}/INSTALL-{lang}.md").read_text()
+        target = Path(f"awesome-skills/insightflow/{skill}/INSTALL-{lang}.md")
+        output = target.read_text()
+        targets.append(target)
+        assert output == transform(source), f"Unexpected transformation: {target}"
+        assert bash_blocks(output) == bash_blocks(source), f"Changed bash commands: {target}"
+        assert "www.zerone.run" not in output, f"Wrong prerequisite URL: {target}"
+        scrubbed = output.replace("Zerone Hub Management", "").replace("https://github.com/Zerone-Agent/", "")
+        assert "Zerone" not in scrubbed, f"Unconverted platform name: {target}"
+        assert "~/.agents" in output, f"Missing agents path: {target}"
+assert len(targets) == 16
+print("PASS: 16 InsightFlow guides match the required transformation")
+PY
+```
+
+Expected: `PASS: 16 InsightFlow guides match the required transformation`.
+
+- [ ] **Step 4: Review and commit only the new guides**
+
+Run `git diff --check` and `git diff --stat`. Expected: no whitespace errors and exactly 16 new files under `awesome-skills/insightflow/`.
+
+```bash
+git add awesome-skills/insightflow
+git commit -m "docs(insightflow): add Agent-Ready installation guides"
+```
+
+### Task 2: Add InsightFlow Links to First-Batch Skill Introductions
+
+**Files:**
+- Modify: `awesome-skills/introductions/en/skill-market.md` and `awesome-skills/introductions/zh/skill-market.md`
+- Modify: `awesome-skills/introductions/en/zhub-management.md` and `awesome-skills/introductions/zh/zhub-management.md`
+- Modify: `awesome-skills/introductions/en/jev-router.md` and `awesome-skills/introductions/zh/jev-router.md`
+- Modify: `awesome-skills/introductions/en/obsidian-cli.md` and `awesome-skills/introductions/zh/obsidian-cli.md`
+- Modify: `awesome-skills/introductions/en/officecli.md` and `awesome-skills/introductions/zh/officecli.md`
+- Modify: `awesome-skills/introductions/en/opencli.md` and `awesome-skills/introductions/zh/opencli.md`
+- Modify: `awesome-skills/introductions/en/ego-browser.md` and `awesome-skills/introductions/zh/ego-browser.md`
+- Modify: `awesome-skills/introductions/en/feishu-cli.md` and `awesome-skills/introductions/zh/feishu-cli.md`
+
+**Interfaces:**
+- Consumes: the 16 installation guides produced by Task 1.
+- Produces: one clickable `- [InsightFlow](../../insightflow/<skill-name>/INSTALL-<lang>.md)` line immediately after each existing Zerone line.
+
+- [ ] **Step 1: Run the missing-link preflight and verify it fails**
+
+Run:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+
+skills = ("skill-market", "zhub-management", "jev-router", "obsidian-cli", "officecli", "opencli", "ego-browser", "feishu-cli")
+missing = []
+for skill in skills:
+    for lang in ("en", "zh"):
+        path = Path(f"awesome-skills/introductions/{lang}/{skill}.md")
+        link = f"- [InsightFlow](../../insightflow/{skill}/INSTALL-{lang}.md)"
+        if link not in path.read_text():
+            missing.append(f"{path}: {link}")
+assert not missing, "Missing introduction links:\n" + "\n".join(missing)
+PY
+```
+
+Expected: FAIL with an assertion listing 16 missing links.
+
+- [ ] **Step 2: Insert one link after each existing Zerone line**
+
+For each of the 16 introduction files, use an exact edit. The English pattern for each skill is:
+
+```markdown
+- [Zerone](../../zerone/<skill-name>/INSTALL-en.md)
+- [InsightFlow](../../insightflow/<skill-name>/INSTALL-en.md)
+```
+
+The Chinese pattern for each skill is:
+
+```markdown
+- [Zerone](../../zerone/<skill-name>/INSTALL-zh.md)
+- [InsightFlow](../../insightflow/<skill-name>/INSTALL-zh.md)
+```
+
+Substitute each actual first-batch skill name for `<skill-name>` in both the path being edited and the two Markdown lines. Keep every other line unchanged.
+
+- [ ] **Step 3: Verify link count, placement, targets, and scope**
+
+Run:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+
+skills = ("skill-market", "zhub-management", "jev-router", "obsidian-cli", "officecli", "opencli", "ego-browser", "feishu-cli")
+checked = 0
+for skill in skills:
+    for lang in ("en", "zh"):
+        path = Path(f"awesome-skills/introductions/{lang}/{skill}.md")
+        lines = path.read_text().splitlines()
+        zerone = f"- [Zerone](../../zerone/{skill}/INSTALL-{lang}.md)"
+        insightflow = f"- [InsightFlow](../../insightflow/{skill}/INSTALL-{lang}.md)"
+        assert lines.count(zerone) == 1, f"Expected one Zerone line: {path}"
+        assert lines.count(insightflow) == 1, f"Expected one InsightFlow line: {path}"
+        assert lines.index(insightflow) == lines.index(zerone) + 1, f"Wrong link order: {path}"
+        relative = f"../../insightflow/{skill}/INSTALL-{lang}.md"
+        assert (path.parent / relative).resolve().is_file(), f"Broken link: {path}: {relative}"
+        checked += 1
+assert checked == 16
+print("PASS: 16 introduction links are ordered and valid")
+PY
+
+git diff --name-only
+```
+
+Expected: Python prints `PASS: 16 introduction links are ordered and valid`; Git lists only the 16 intended introduction files.
+
+- [ ] **Step 4: Commit the introduction links**
+
+```bash
+git diff --check
+git add awesome-skills/introductions/en awesome-skills/introductions/zh
+git commit -m "docs(insightflow): link Agent-Ready installation guides"
+```
+
+### Task 3: Update Framework Lists and Run Final Validation
+
+**Files:**
+- Modify: `README.md:28-40`
+- Modify: `README-zh.md:26-40`
+
+**Interfaces:**
+- Consumes: completed Task 1 guides and Task 2 introduction links.
+- Produces: matching English and Chinese supported-framework lists containing `- **InsightFlow**` directly after `- **Zerone**`.
+
+- [ ] **Step 1: Run the README preflight and verify it fails**
+
+Run:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+
+for name in ("README.md", "README-zh.md"):
+    lines = Path(name).read_text().splitlines()
+    assert "- **InsightFlow**" in lines, f"Missing InsightFlow framework entry: {name}"
+PY
+```
+
+Expected: FAIL for `README.md` with `Missing InsightFlow framework entry`.
+
+- [ ] **Step 2: Add the framework entry to both README files**
+
+In each README, replace this exact single line in the supported-framework list:
+
+```markdown
+- **Zerone**
+```
+
+with:
+
+```markdown
+- **Zerone**
+- **InsightFlow**
+```
+
+Do not change the Agent-Ready table or skill-list tables.
+
+- [ ] **Step 3: Run the complete acceptance check**
+
+Run:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+import re
+
+skills = ("skill-market", "zhub-management", "jev-router", "obsidian-cli", "officecli", "opencli", "ego-browser", "feishu-cli")
+for name in ("README.md", "README-zh.md"):
+    lines = Path(name).read_text().splitlines()
+    assert lines.count("- **Zerone**") == 1, name
+    assert lines.count("- **InsightFlow**") == 1, name
+    assert lines.index("- **InsightFlow**") == lines.index("- **Zerone**") + 1, name
+
+for skill in skills:
+    for lang in ("en", "zh"):
+        guide = Path(f"awesome-skills/insightflow/{skill}/INSTALL-{lang}.md")
+        source = Path(f"awesome-skills/zerone/{skill}/INSTALL-{lang}.md")
+        assert guide.is_file(), guide
+        extract = lambda text: re.findall(r"```bash\n(.*?)```", text, re.DOTALL)
+        assert extract(guide.read_text()) == extract(source.read_text()), guide
+        intro = Path(f"awesome-skills/introductions/{lang}/{skill}.md")
+        relative = f"../../insightflow/{skill}/INSTALL-{lang}.md"
+        assert f"- [InsightFlow]({relative})" in intro.read_text(), intro
+        assert (intro.parent / relative).resolve() == guide.resolve()
+print("PASS: InsightFlow Agent-Ready documentation acceptance checks")
+PY
+
+git diff --check
+git diff --name-only
+```
+
+Expected: Python prints `PASS: InsightFlow Agent-Ready documentation acceptance checks`; `git diff --check` is silent; the name-only diff lists only `README.md` and `README-zh.md` because Tasks 1 and 2 are already committed.
+
+- [ ] **Step 4: Commit README changes and inspect the complete branch diff**
+
+```bash
+git add README.md README-zh.md
+git commit -m "docs(insightflow): add supported framework entry"
+git diff --check main...HEAD
+git diff --stat main...HEAD
+```
+
+Expected final branch contents: one design document, one implementation plan, 16 InsightFlow installation guides, 16 modified introduction files, and two modified README files. No files under `awesome-skills/skills/`, `agent-ready/`, or other platform directories may appear in the diff.
