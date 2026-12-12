@@ -181,6 +181,26 @@ AgentUse Skills 支持以下 AI Agent 框架：
 | **[财富规划](awesome-skills/introductions/zh/doubao-wealth-planning.md)** | 为个人或家庭制定现金流、保障、教育、养老与年度财富规划。 | 🔍 待验证 |
 | **[基金 ETF 研究](awesome-skills/introductions/zh/fund-etf-research.md)** | 研究公募基金和 ETF 的产品、份额、费率、跟踪、持仓穿透与风格暴露。 | 🔍 待验证 |
 | **[基金风险分析](awesome-skills/introductions/zh/fund-risk-analyzer.md)** | 根据净值数据对比基金收益、最大回撤、夏普比率与相关性。 | 🔍 待验证 |
+| **[对冲基金监测](awesome-skills/introductions/zh/hedgefundmonitor.md)** | 查询 OFR 对冲基金监测数据，覆盖 Form PF、回购、杠杆、交易对手与系统性风险指标。 | 🔍 待验证 |
+
+### 固定收益与衍生品
+
+| 技能名称 | 描述 | 状态 |
+| :--- | :--- | :--- |
+| **[衍生品研究](awesome-skills/introductions/zh/derivatives-research.md)** | 查询期货与期权合约规则，并测算保证金、基差、波动率和风险敞口。 | 🔍 待验证 |
+| **[固收研究](awesome-skills/introductions/zh/fixed-income-research.md)** | 分析收益率曲线、信用利差、债券价格、可转债条款与组合风险。 | 🔍 待验证 |
+| **[CLO 现金流瀑布](awesome-skills/introductions/zh/modeling-clo-cash-flow-waterfalls.md)** | 构建 CLO 现金流瀑布，覆盖覆盖测试、再投资条件、分层分配与回报测算。 | 🔍 待验证 |
+| **[美国财政数据](awesome-skills/introductions/zh/usfiscaldata.md)** | 查询美国财政部国债、利率、招标、汇率及联邦收支数据。 | 🔍 待验证 |
+
+### 一级市场与并购
+
+| 技能名称 | 描述 | 状态 |
+| :--- | :--- | :--- |
+| **[融资路演 PPT](awesome-skills/introductions/zh/business-plan-ppt.md)** | 创建融资路演 PPT、商业计划书和公司概览演示文稿。 | 🔍 待验证 |
+| **[私募尽调清单](awesome-skills/introductions/zh/dd-checklist.md)** | 按行业、交易类型与复杂度生成并跟踪私募尽调清单。 | 🔍 待验证 |
+| **[一级市场公司评估](awesome-skills/introductions/zh/doubao-private-company.md)** | 初步评估一级市场、私募股权或创业项目的投资价值、风险与尽调缺口。 | 🔍 待验证 |
+| **[融资 BP 策划](awesome-skills/introductions/zh/fundraising-bp-planner.md)** | 生成覆盖问题、方案、市场、竞争、团队与融资需求的 BP 大纲。 | 🔍 待验证 |
+| **[投委会备忘录](awesome-skills/introductions/zh/ic-memo.md)** | 整合尽调发现、财务分析与交易条款，形成投委会决策备忘录。 | 🔍 待验证 |
 
 <!-- END GENERATED FINANCE SKILLS -->
 

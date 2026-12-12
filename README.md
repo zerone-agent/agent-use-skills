@@ -181,6 +181,26 @@ Each framework provides its own skill loading mechanism. Please refer to the ins
 | **[Wealth Planning](awesome-skills/introductions/en/doubao-wealth-planning.md)** | A household wealth-planning skill for cash flow, protection, education, retirement, and annual reviews. | 🔍 Pending Verification |
 | **[Fund & ETF Research](awesome-skills/introductions/en/fund-etf-research.md)** | A fund and ETF research skill covering share classes, fees, tracking, holdings overlap, liquidity, and style. | 🔍 Pending Verification |
 | **[Fund Risk Analyzer](awesome-skills/introductions/en/fund-risk-analyzer.md)** | A fund risk comparison skill for returns, drawdowns, Sharpe ratios, and correlations from NAV data. | 🔍 Pending Verification |
+| **[Hedge Fund Monitor](awesome-skills/introductions/en/hedgefundmonitor.md)** | A public-data skill for OFR hedge fund, repo, leverage, counterparty, and systemic-risk datasets. | 🔍 Pending Verification |
+
+### Fixed Income & Derivatives
+
+| Skill Name | Description | Status |
+| :--- | :--- | :--- |
+| **[Derivatives Research](awesome-skills/introductions/en/derivatives-research.md)** | A derivatives research skill for contract rules, margin gaps, basis, volatility, exposure, and hedge scenarios. | 🔍 Pending Verification |
+| **[Fixed Income Research](awesome-skills/introductions/en/fixed-income-research.md)** | A fixed-income skill for yield curves, credit spreads, bond pricing, convertibles, liquidity, and rebalancing. | 🔍 Pending Verification |
+| **[CLO Cash Flow Waterfall Modeler](awesome-skills/introductions/en/modeling-clo-cash-flow-waterfalls.md)** | A CLO modeling skill covering coverage tests, reinvestment, tranche waterfalls, and return projections. | 🔍 Pending Verification |
+| **[US Fiscal Data](awesome-skills/introductions/en/usfiscaldata.md)** | A U.S. Treasury fiscal-data skill for debt, rates, auctions, exchange rates, and federal receipts. | 🔍 Pending Verification |
+
+### Private Markets & M&A
+
+| Skill Name | Description | Status |
+| :--- | :--- | :--- |
+| **[Business Plan Pitch Deck](awesome-skills/introductions/en/business-plan-ppt.md)** | A fundraising pitch-deck and business-plan presentation generator. | 🔍 Pending Verification |
+| **[Due Diligence Checklist](awesome-skills/introductions/en/dd-checklist.md)** | A sector- and deal-specific due diligence checklist and tracker. | 🔍 Pending Verification |
+| **[Private Company Assessment](awesome-skills/introductions/en/doubao-private-company.md)** | An early-stage and private-market investment assessment skill covering business quality, risks, and diligence gaps. | 🔍 Pending Verification |
+| **[Fundraising BP Planner](awesome-skills/introductions/en/fundraising-bp-planner.md)** | A six-module fundraising business-plan outline with evidence and visualization guidance. | 🔍 Pending Verification |
+| **[Investment Committee Memo](awesome-skills/introductions/en/ic-memo.md)** | An investment committee memo generator that synthesizes diligence, financial analysis, deal terms, and recommendation. | 🔍 Pending Verification |
 
 <!-- END GENERATED FINANCE SKILLS -->
 
