@@ -4,7 +4,8 @@
 
 - InsightFlow installed
 - Git installed
-- Docker with Docker Compose installed (only needed when deploying a new Router instance; managing an existing one is not affected)
+- Docker with Docker Compose installed (only needed when deploying a new Router instance;
+  managing an existing one is not affected)
 
 ## Installation Steps
 

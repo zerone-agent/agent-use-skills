@@ -36,7 +36,8 @@ npm install -g @jackwener/opencli
 
 OpenCLI connects to Chrome/Chromium through a Browser Bridge extension:
 
-1. Download the latest `opencli-extension-v{version}.zip` from the [Releases page](https://github.com/jackwener/OpenCLI/releases)
+1. Download the latest `opencli-extension-v{version}.zip` from the
+   [Releases page](https://github.com/jackwener/OpenCLI/releases)
 2. Unzip it, open `chrome://extensions`, and enable **Developer mode**
 3. Click **Load unpacked** and select the unzipped folder
 

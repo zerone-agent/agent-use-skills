@@ -11,10 +11,13 @@
 ### 1. 安装技能
 
 ```bash
-npx skills add github:CitroLabs/ego-lite/skills/ego-browser
+npx skills add github:CitroLabs/ego-lite/skills/ego-browser --agent universal -y -g
+mkdir -p ~/.agents/skills
+rm -f ~/.agents/skills/ego-browser
+ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser
 ```
 
-安装器会自动探测已安装的 Agent CLI（包括 InsightFlow）并注册技能。
+`skills` CLI 会将技能安装到 Universal 全局目录。上述符号链接让 InsightFlow 发现技能，无需依赖自动检测。
 
 ### 2. 安装 ego lite 浏览器
 
@@ -26,7 +29,7 @@ sh ~/.agents/skills/ego-browser/scripts/install.sh
 
 随后在 ego lite 应用中完成首次启动 onboarding：导入浏览器数据，并将 `ego-browser` 命令注册到 PATH（通常位于 `~/.local/bin`）。
 
-如果 InsightFlow 未自动识别技能，可手动创建符号链接：
+首次启动完成后，将符号链接指向由应用管理的技能副本：
 
 ```bash
 mkdir -p ~/.agents/skills
@@ -44,7 +47,7 @@ ego-browser skill
 
 重启 InsightFlow 后，尝试询问：
 
-- "do you have ego-browser?"
+- "你是否有 ego-browser 技能？"
 
 如果安装成功，InsightFlow 将自动识别并调用该技能。
 
@@ -60,6 +63,7 @@ ego-browser upgrade
 
 ```bash
 rm -f ~/.agents/skills/ego-browser
+rm -rf ~/.config/agents/skills/ego-browser
 ```
 
 如需彻底移除，请从「应用程序」中删除 `ego lite` 应用。

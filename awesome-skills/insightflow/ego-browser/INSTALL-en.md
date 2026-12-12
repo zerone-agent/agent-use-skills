@@ -11,10 +11,14 @@
 ### 1. Install the Skill
 
 ```bash
-npx skills add github:CitroLabs/ego-lite/skills/ego-browser
+npx skills add github:CitroLabs/ego-lite/skills/ego-browser --agent universal -y -g
+mkdir -p ~/.agents/skills
+rm -f ~/.agents/skills/ego-browser
+ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser
 ```
 
-The installer detects installed agent CLIs, including InsightFlow, and registers the skill.
+The `skills` CLI installs to its Universal global directory. The symlink exposes the skill to InsightFlow without
+relying on auto-detection.
 
 ### 2. Install the ego lite Browser
 
@@ -24,9 +28,10 @@ The skill depends on the ego lite browser and can bootstrap it:
 sh ~/.agents/skills/ego-browser/scripts/install.sh
 ```
 
-Then complete the first-run onboarding in the ego lite app: it imports your browser data and registers the `ego-browser` command on the PATH (usually `~/.local/bin`).
+Then complete the first-run onboarding in the ego lite app: it imports your browser data and registers the `ego-browser`
+command on the PATH (usually `~/.local/bin`).
 
-If InsightFlow has not picked up the skill automatically, symlink it manually:
+After onboarding, point the symlink at the app-managed skill copy:
 
 ```bash
 mkdir -p ~/.agents/skills
@@ -60,6 +65,7 @@ The skill is managed by the ego lite app; the symlink always points at the activ
 
 ```bash
 rm -f ~/.agents/skills/ego-browser
+rm -rf ~/.config/agents/skills/ego-browser
 ```
 
 To fully remove, delete the `ego lite` app from /Applications.

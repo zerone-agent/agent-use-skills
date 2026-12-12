@@ -35,12 +35,14 @@ for skill in $(ls ~/.agents/officecli/skills); do
 done
 ```
 
-这将安装全部 11 个技能：`officecli`、`officecli-docx`、`officecli-pptx`、`officecli-xlsx`、`officecli-academic-paper`、`officecli-pitch-deck`、`officecli-data-dashboard`、`officecli-financial-model`、`officecli-word-form`、`morph-ppt`、`morph-ppt-3d`。
+这将安装全部 11 个技能：`officecli`、`officecli-docx`、`officecli-pptx`、`officecli-xlsx`、
+`officecli-academic-paper`、`officecli-pitch-deck`、`officecli-data-dashboard`、`officecli-financial-model`、
+`officecli-word-form`、`morph-ppt`、`morph-ppt-3d`。
 
 ### 4. 验证安装
 
 重启 InsightFlow，然后尝试询问：
-- "do you have officecli?"
+- "你是否有 officecli 技能？"
 - "创建一个 PowerPoint 演示文稿"
 
 如果安装成功，InsightFlow 会自动识别并调用 OfficeCLI 技能。

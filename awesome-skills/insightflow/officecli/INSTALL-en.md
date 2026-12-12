@@ -35,7 +35,9 @@ for skill in $(ls ~/.agents/officecli/skills); do
 done
 ```
 
-This installs all 11 skills: `officecli`, `officecli-docx`, `officecli-pptx`, `officecli-xlsx`, `officecli-academic-paper`, `officecli-pitch-deck`, `officecli-data-dashboard`, `officecli-financial-model`, `officecli-word-form`, `morph-ppt`, `morph-ppt-3d`.
+This installs all 11 skills: `officecli`, `officecli-docx`, `officecli-pptx`, `officecli-xlsx`,
+`officecli-academic-paper`, `officecli-pitch-deck`, `officecli-data-dashboard`, `officecli-financial-model`,
+`officecli-word-form`, `morph-ppt`, `morph-ppt-3d`.
 
 ### 4. Verify Installation
 

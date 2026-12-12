@@ -28,7 +28,7 @@ ln -s ~/.agents/jev-model-router/skills/jev-router ~/.agents/skills/jev-router
 
 重启 InsightFlow 后，尝试询问：
 
-- "do you have jev-router?"
+- "你是否有 jev-router 技能？"
 
 如果安装成功，InsightFlow 将自动识别并调用该技能。
 

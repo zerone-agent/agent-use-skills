@@ -17,10 +17,18 @@ npm install -g @larksuite/cli
 ### 2. Install the AI Agent Skills
 
 ```bash
-npx skills add larksuite/cli -y -g
+npx skills add larksuite/cli -y -g --agent universal
+mkdir -p ~/.agents/skills
+for skill in "$HOME"/.config/agents/skills/lark-*; do
+  [ -d "$skill" ] || continue
+  name="${skill##*/}"
+  rm -rf "$HOME/.agents/skills/$name"
+  ln -s "$skill" "$HOME/.agents/skills/$name"
+done
 ```
 
-The installer detects installed agent CLIs, including InsightFlow, and registers the lark-* skills.
+The `skills` CLI installs to its Universal global directory. The loop links every `lark-*` skill into
+`~/.agents/skills/` without relying on auto-detection.
 
 ### 3. Configure and Log In
 
@@ -39,7 +47,7 @@ lark-cli auth status
 
 Restart InsightFlow, then try asking:
 
-- "帮我看看明天的飞书日程"
+- "Show my Feishu calendar for tomorrow."
 
 If successful, InsightFlow will automatically recognize and invoke the lark-* skills.
 
@@ -47,13 +55,16 @@ If successful, InsightFlow will automatically recognize and invoke the lark-* sk
 
 ```bash
 npm update -g @larksuite/cli
-npx skills add larksuite/cli -y -g
+npx skills add larksuite/cli -y -g --agent universal
 ```
+
+Re-run the symlink loop in step 2 to link any newly added skills.
 
 ## Uninstallation
 
 ```bash
 rm -rf ~/.agents/skills/lark-*
+rm -rf ~/.config/agents/skills/lark-*
 npm uninstall -g @larksuite/cli
 ```
 

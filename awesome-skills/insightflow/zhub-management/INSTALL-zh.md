@@ -46,7 +46,7 @@ ln -s ~/.agents/agent-hub/skills/zhub-management ~/.agents/skills/zhub-managemen
 
 重启 InsightFlow 后，尝试询问：
 
-- "do you have zhub-management?"
+- "你是否有 zhub-management 技能？"
 
 如果安装成功，InsightFlow 将自动识别并调用该技能。
 

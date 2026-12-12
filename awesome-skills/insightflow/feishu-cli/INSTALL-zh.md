@@ -17,10 +17,18 @@ npm install -g @larksuite/cli
 ### 2. 安装 AI Agent Skills
 
 ```bash
-npx skills add larksuite/cli -y -g
+npx skills add larksuite/cli -y -g --agent universal
+mkdir -p ~/.agents/skills
+for skill in "$HOME"/.config/agents/skills/lark-*; do
+  [ -d "$skill" ] || continue
+  name="${skill##*/}"
+  rm -rf "$HOME/.agents/skills/$name"
+  ln -s "$skill" "$HOME/.agents/skills/$name"
+done
 ```
 
-安装器会自动探测已安装的 Agent CLI（包括 InsightFlow）并注册 lark-* 技能。
+`skills` CLI 会将技能安装到 Universal 全局目录。上述循环把每个 `lark-*` 技能链接到
+`~/.agents/skills/`，无需依赖自动检测。
 
 ### 3. 配置与登录
 
@@ -47,13 +55,16 @@ lark-cli auth status
 
 ```bash
 npm update -g @larksuite/cli
-npx skills add larksuite/cli -y -g
+npx skills add larksuite/cli -y -g --agent universal
 ```
+
+重新执行第 2 步中的符号链接循环，以链接新增的技能。
 
 ## 卸载
 
 ```bash
 rm -rf ~/.agents/skills/lark-*
+rm -rf ~/.config/agents/skills/lark-*
 npm uninstall -g @larksuite/cli
 ```
 

@@ -1,23 +1,45 @@
 # InsightFlow Platform Support Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended)
+> or superpowers:executing-plans to implement this plan task-by-task.
+> Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add bilingual InsightFlow installation support for the eight current Agent-Ready skills and expose it through skill introductions and both README framework lists.
+**Goal:** Add bilingual InsightFlow installation support for the eight current Agent-Ready skills and expose it
+through skill introductions and both README framework lists.
 
-**Architecture:** Treat each existing Zerone guide as the source of truth and create a parallel `awesome-skills/insightflow/` documentation tree. Apply a deterministic platform-name transformation while preserving product names, upstream repositories, packages, commands, and `~/.agents/skills/` paths. Add navigation links only after their targets exist, then run repository-wide scope and content checks.
+**Architecture:** Treat each existing Zerone guide as the source of truth and create a parallel
+`awesome-skills/insightflow/` documentation tree. Apply a deterministic platform-name transformation while preserving
+product names, upstream repositories, packages, commands, and `~/.agents/skills/` paths. The two reviewed CLI-based
+guides use an explicit Universal-target and symlink workflow instead. Add navigation links only after their targets
+exist, then run repository-wide scope and content checks.
 
 **Tech Stack:** Markdown, Python 3 standard library for read-only validation, Git.
 
 ## Global Constraints
 
-- First batch is exactly `skill-market`, `zhub-management`, `jev-router`, `obsidian-cli`, `officecli`, `opencli`, `ego-browser`, and `feishu-cli`.
+- First batch is exactly `skill-market`, `zhub-management`, `jev-router`, `obsidian-cli`, `officecli`, `opencli`,
+  `ego-browser`, and `feishu-cli`.
 - Create exactly 16 installation guides under `awesome-skills/insightflow/`.
-- Use `~/.agents/skills/<skill-name>/` and the same symlink-based installation commands as each Zerone source guide.
-- Replace platform references to Zerone with InsightFlow, but preserve the product name `Zerone Hub Management` and upstream `Zerone-Agent` GitHub organization.
-- Do not invent an InsightFlow website: replace `[Zerone](https://www.zerone.run/)` prerequisites with plain `InsightFlow` text.
+- Use `~/.agents/skills/<skill-name>/` and the same symlink-based installation commands as each Zerone source guide,
+  except for the reviewed `ego-browser` and `feishu-cli` CLI workflows described below.
+- Replace platform references to Zerone with InsightFlow, but preserve the product name `Zerone Hub Management`
+  and upstream `Zerone-Agent` GitHub organization.
+- Do not invent an InsightFlow website: replace `[Zerone](https://www.zerone.run/)` prerequisites with plain
+  `InsightFlow` text.
 - Do not modify skill bodies, `agent-ready/`, other platform guides, or non-first-batch introductions.
 - Keep bilingual file structures parallel and put the InsightFlow link immediately after the existing Zerone link.
 - Add `InsightFlow` immediately after `Zerone` in both README framework lists.
+
+## Review Follow-up
+
+- The original exact-transformation rule is superseded for `ego-browser` and `feishu-cli`. Those guides use
+  `npx skills add ... --agent universal -y -g` and explicit symlinks from `~/.config/agents/skills/` to
+  `~/.agents/skills/`; the Feishu guide also reruns its link loop after updates.
+- The implementation plan retains repeated transformation code because the validation step independently recomputes
+  the expected output; sharing the implementation under test would weaken that check.
+- Existing commits are not rewritten solely to normalize commit-message scopes. New commits use scoped subjects.
+- Branch scope includes `.gitignore` for the isolated worktree and removal of Feishu's stale seven-platform
+  verification claim in both introduction files.
 
 ---
 
@@ -36,7 +58,8 @@
 
 **Interfaces:**
 - Consumes: existing Zerone Markdown guides as read-only sources.
-- Produces: `awesome-skills/insightflow/{skill-name}/INSTALL-{lang}.md`, where `skill-name` is one of the eight names above and `lang` is `en` or `zh`.
+- Produces: `awesome-skills/insightflow/{skill-name}/INSTALL-{lang}.md`, where `skill-name` is one of the eight names
+  above and `lang` is `en` or `zh`.
 
 - [ ] **Step 1: Run the missing-guide preflight and verify it fails**
 
@@ -56,7 +79,8 @@ Expected: FAIL with an assertion listing all 16 missing guides.
 
 - [ ] **Step 2: Create all 16 guides with the exact transformation**
 
-For each source/target pair, read the source and write the target using this deterministic transformation. Use file-writing tools for the new Markdown files; do not alter the sources.
+For each source/target pair, read the source and write the target using this deterministic transformation.
+Use file-writing tools for the new Markdown files; do not alter the sources.
 
 ```python
 def transform(source: str) -> str:
@@ -69,7 +93,10 @@ def transform(source: str) -> str:
     return text.replace(product_token, "Zerone Hub Management").replace(upstream_token, "https://github.com/Zerone-Agent/")
 ```
 
-This produces, for example, `# Installing Zerone Hub Management for InsightFlow`, while retaining `@zerone-agent/zhub`, `https://github.com/zerone-agents/agent-hub`, and `https://github.com/Zerone-Agent/agent-use-skills` unchanged. In `ego-browser` and `feishu-cli`, the installer prose names InsightFlow instead of Zerone; all installer commands remain byte-for-byte identical.
+This produces, for example, `# Installing Zerone Hub Management for InsightFlow`, while retaining `@zerone-agent/zhub`,
+`https://github.com/zerone-agents/agent-hub`, and `https://github.com/Zerone-Agent/agent-use-skills` unchanged.
+In `ego-browser` and `feishu-cli`, the installer prose names InsightFlow instead of Zerone;
+all installer commands remain byte-for-byte identical.
 
 - [ ] **Step 3: Verify guide count, transformation, commands, and preserved names**
 
@@ -101,6 +128,12 @@ for skill in skills:
         target = Path(f"awesome-skills/insightflow/{skill}/INSTALL-{lang}.md")
         output = target.read_text()
         targets.append(target)
+        if skill in ("ego-browser", "feishu-cli"):
+            assert "--agent universal" in output, f"Missing Universal target: {target}"
+            assert "~/.config/agents/skills/" in output or '"$HOME"/.config/agents/skills/' in output, target
+            assert "including InsightFlow" not in output and "包括 InsightFlow" not in output, target
+            assert "~/.agents" in output, f"Missing agents path: {target}"
+            continue
         assert output == transform(source), f"Unexpected transformation: {target}"
         assert bash_blocks(output) == bash_blocks(source), f"Changed bash commands: {target}"
         assert "www.zerone.run" not in output, f"Wrong prerequisite URL: {target}"
@@ -108,15 +141,16 @@ for skill in skills:
         assert "Zerone" not in scrubbed, f"Unconverted platform name: {target}"
         assert "~/.agents" in output, f"Missing agents path: {target}"
 assert len(targets) == 16
-print("PASS: 16 InsightFlow guides match the required transformation")
+print("PASS: 16 InsightFlow guides satisfy standard and reviewed CLI rules")
 PY
 ```
 
-Expected: `PASS: 16 InsightFlow guides match the required transformation`.
+Expected: `PASS: 16 InsightFlow guides satisfy standard and reviewed CLI rules`.
 
 - [ ] **Step 4: Review and commit only the new guides**
 
-Run `git diff --check` and `git diff --stat`. Expected: no whitespace errors and exactly 16 new files under `awesome-skills/insightflow/`.
+Run `git diff --check` and `git diff --stat`. Expected: no whitespace errors and exactly 16 new files under
+`awesome-skills/insightflow/`.
 
 ```bash
 git add awesome-skills/insightflow
@@ -137,7 +171,8 @@ git commit -m "docs(insightflow): add Agent-Ready installation guides"
 
 **Interfaces:**
 - Consumes: the 16 installation guides produced by Task 1.
-- Produces: one clickable `- [InsightFlow](../../insightflow/<skill-name>/INSTALL-<lang>.md)` line immediately after each existing Zerone line.
+- Produces: one clickable `- [InsightFlow](../../insightflow/<skill-name>/INSTALL-<lang>.md)` line
+  immediately after each existing Zerone line.
 
 - [ ] **Step 1: Run the missing-link preflight and verify it fails**
 
@@ -177,7 +212,8 @@ The Chinese pattern for each skill is:
 - [InsightFlow](../../insightflow/<skill-name>/INSTALL-zh.md)
 ```
 
-Substitute each actual first-batch skill name for `<skill-name>` in both the path being edited and the two Markdown lines. Keep every other line unchanged.
+Substitute each actual first-batch skill name for `<skill-name>` in both the path being edited and the two Markdown
+lines. Keep every other line unchanged.
 
 - [ ] **Step 3: Verify link count, placement, targets, and scope**
 
@@ -208,7 +244,8 @@ PY
 git diff --name-only
 ```
 
-Expected: Python prints `PASS: 16 introduction links are ordered and valid`; Git lists only the 16 intended introduction files.
+Expected: Python prints `PASS: 16 introduction links are ordered and valid`; Git lists only the 16 intended
+introduction files.
 
 - [ ] **Step 4: Commit the introduction links**
 
@@ -226,7 +263,8 @@ git commit -m "docs(insightflow): link Agent-Ready installation guides"
 
 **Interfaces:**
 - Consumes: completed Task 1 guides and Task 2 introduction links.
-- Produces: matching English and Chinese supported-framework lists containing `- **InsightFlow**` directly after `- **Zerone**`.
+- Produces: matching English and Chinese supported-framework lists containing `- **InsightFlow**` directly after
+  `- **Zerone**`.
 
 - [ ] **Step 1: Run the README preflight and verify it fails**
 
@@ -283,7 +321,12 @@ for skill in skills:
         source = Path(f"awesome-skills/zerone/{skill}/INSTALL-{lang}.md")
         assert guide.is_file(), guide
         extract = lambda text: re.findall(r"```bash\n(.*?)```", text, re.DOTALL)
-        assert extract(guide.read_text()) == extract(source.read_text()), guide
+        if skill in ("ego-browser", "feishu-cli"):
+            output = guide.read_text()
+            assert "--agent universal" in output, guide
+            assert "~/.config/agents/skills/" in output or '"$HOME"/.config/agents/skills/' in output, guide
+        else:
+            assert extract(guide.read_text()) == extract(source.read_text()), guide
         intro = Path(f"awesome-skills/introductions/{lang}/{skill}.md")
         relative = f"../../insightflow/{skill}/INSTALL-{lang}.md"
         assert f"- [InsightFlow]({relative})" in intro.read_text(), intro
@@ -295,7 +338,8 @@ git diff --check
 git diff --name-only
 ```
 
-Expected: Python prints `PASS: InsightFlow Agent-Ready documentation acceptance checks`; `git diff --check` is silent; the name-only diff lists only `README.md` and `README-zh.md` because Tasks 1 and 2 are already committed.
+Expected: Python prints `PASS: InsightFlow Agent-Ready documentation acceptance checks`; `git diff --check` is silent;
+the name-only diff lists only `README.md` and `README-zh.md` because Tasks 1 and 2 are already committed.
 
 - [ ] **Step 4: Commit README changes and inspect the complete branch diff**
 
@@ -306,4 +350,6 @@ git diff --check main...HEAD
 git diff --stat main...HEAD
 ```
 
-Expected final branch contents: one design document, one implementation plan, 16 InsightFlow installation guides, 16 modified introduction files, and two modified README files. No files under `awesome-skills/skills/`, `agent-ready/`, or other platform directories may appear in the diff.
+Expected final branch contents: one design document, one implementation plan, 16 InsightFlow installation guides,
+16 modified introduction files, two modified README files, and the `.gitignore` worktree-ignore entry. No files under
+`awesome-skills/skills/`, `agent-ready/`, or other platform directories may appear in the diff.

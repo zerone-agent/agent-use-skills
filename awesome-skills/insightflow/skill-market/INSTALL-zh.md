@@ -34,7 +34,7 @@ ln -s ~/.agents/agent-use-skills/awesome-skills/skills/skill-market ~/.agents/sk
 
 或者在 InsightFlow 中尝试询问：
 - "列出 skill market 上的所有可用技能"
-- "do you have skill-market?"
+- "你是否有 skill-market 技能？"
 
 如果安装成功，InsightFlow 会自动识别并调用 Skill Market 技能工作流。
 

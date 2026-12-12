@@ -50,8 +50,8 @@ opencli list
 ```
 
 尝试询问 InsightFlow：
-- "do you have opencli-browser?"
-- "do you have opencli-explorer?"
+- "你是否有 opencli-browser 技能？"
+- "你是否有 opencli-explorer 技能？"
 
 如果安装成功，InsightFlow 会自动识别并调用相关的 OpenCLI 技能。
 

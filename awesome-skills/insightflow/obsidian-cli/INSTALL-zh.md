@@ -26,9 +26,9 @@ ln -s ~/.agents/Obsidian-CLI-skill/skills/obsidian-cli ~/.agents/skills/obsidian
 
 重启 InsightFlow，然后尝试询问：
 
-- "Read my daily note"
-- "Search my vault for meeting notes"
-- "do you have obsidian-cli?"
+- "读取我的每日笔记"
+- "在我的笔记库中搜索会议笔记"
+- "你是否有 obsidian-cli 技能？"
 
 如果安装成功，InsightFlow 将自动识别并调用 Obsidian CLI 技能。
 
