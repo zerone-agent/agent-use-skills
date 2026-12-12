@@ -36,8 +36,10 @@ exist, then run repository-wide scope and content checks.
   `npx skills add ... --agent universal -y -g` and explicit symlinks from `~/.config/agents/skills/` to
   `~/.agents/skills/`; the Feishu guide also reruns its link loop after updates.
 - Standard-guide acceptance applies the approved Chinese translations and an explicit allowlist of line wraps.
-  It normalizes horizontal whitespace only and preserves newline, list, and paragraph boundaries. Fenced Bash blocks
-  must still match their Zerone sources byte-for-byte.
+  It strips trailing horizontal whitespace only and preserves newlines, leading indentation, lists, and paragraphs.
+  Fenced Bash blocks must match the expected transformed sources byte-for-byte. The `skill-market` verification
+  command is the one approved exception: it invokes `market.py` through `python3` because the repository file mode is
+  `100644`.
 - CLI-guide acceptance additionally checks `bash -n` syntax, source product name preservation, explicit Universal
   symlink direction, Feishu update re-link instructions, uninstall cleanup, idempotent linking, and the empty-source
   no-match path.
@@ -103,8 +105,9 @@ def transform(source: str) -> str:
 
 This produces, for example, `# Installing Zerone Hub Management for InsightFlow`, while retaining `@zerone-agent/zhub`,
 `https://github.com/zerone-agents/agent-hub`, and `https://github.com/Zerone-Agent/agent-use-skills` unchanged.
-The 12 standard guides retain their source Bash blocks byte-for-byte. The two reviewed CLI-based guides intentionally
-replace those installer commands with `--agent universal` and explicit symlink steps.
+The 12 standard guides retain their source Bash blocks byte-for-byte, except that `skill-market` invokes
+`market.py` through `python3` to avoid the repository's non-executable `100644` mode. The two reviewed CLI-based guides
+intentionally replace their installer commands with `--agent universal` and explicit symlink steps.
 
 - [ ] **Step 3: Verify guide count, transformation, commands, and preserved names**
 
@@ -160,10 +163,17 @@ wrap_replacements = {
     ),
 }
 
+market_command = "~/.agents/agent-use-skills/awesome-skills/skills/skill-market/scripts/market.py list"
+command_replacements = {
+    ("skill-market", "en"): (market_command, f"python3 {market_command}"),
+    ("skill-market", "zh"): (market_command, f"python3 {market_command}"),
+}
+
 def normalize(text: str) -> str:
-    return "\n".join(re.sub(r"[ \t]+", " ", line).rstrip() for line in text.strip().splitlines())
+    return "\n".join(line.rstrip() for line in text.strip().splitlines())
 
 assert normalize("- item\n\nParagraph") != normalize("- item Paragraph")
+assert normalize("Paragraph\n\n    code") != normalize("Paragraph\n\n  code")
 
 def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> None:
     assert "--agent universal" in output, f"Missing Universal target: {guide_path}"
@@ -171,11 +181,30 @@ def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> No
     assert "including InsightFlow" not in output and "包括 InsightFlow" not in output, guide_path
     assert "~/.agents" in output, f"Missing agents path: {guide_path}"
     if skill == "ego-browser":
+        assert "ego-browser" in output and "ego lite" in output, guide_path
         assert "ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser" in output, guide_path
+        assert "rm -f ~/.agents/skills/ego-browser" in output, guide_path
         assert "rm -rf ~/.config/agents/skills/ego-browser" in output, guide_path
+        with tempfile.TemporaryDirectory() as home:
+            source = Path(home) / ".config/agents/skills/ego-browser"
+            source.mkdir(parents=True)
+            target = Path(home) / ".agents/skills"
+            target.mkdir(parents=True)
+            (target / "ego-browser").symlink_to(source, target_is_directory=True)
+            (target / "unrelated").mkdir()
+            (source.parent / "unrelated").mkdir()
+            uninstall = bash_blocks(output)[-1]
+            cleanup = "\n".join(line for line in uninstall.splitlines() if line.startswith("rm "))
+            subprocess.run(["bash", "-c", cleanup], env=dict(os.environ, HOME=home), check=True)
+            assert not (target / "ego-browser").exists(), guide_path
+            assert not source.exists(), guide_path
+            assert (target / "unrelated").is_dir(), guide_path
+            assert (source.parent / "unrelated").is_dir(), guide_path
         return
+    assert "Feishu CLI" in output and "lark-cli" in output and "@larksuite/cli" in output, guide_path
     assert 'ln -s "$skill" "$HOME/.agents/skills/$name"' in output, guide_path
     assert "Re-run the symlink loop in step 2" in output or "重新执行第 2 步中的符号链接循环" in output, guide_path
+    assert "rm -rf ~/.agents/skills/lark-*" in output, guide_path
     assert "rm -rf ~/.config/agents/skills/lark-*" in output, guide_path
     install_block = bash_blocks(output)[1]
     loop_setup = "mkdir -p ~/.agents/skills\n" + install_block[install_block.index("for skill"):]
@@ -183,13 +212,23 @@ def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> No
         source = Path(home) / ".config/agents/skills"
         for name in ("lark-one", "lark-two", "unrelated"):
             (source / name).mkdir(parents=True, exist_ok=True)
+        target = Path(home) / ".agents/skills"
+        target.mkdir(parents=True)
+        (target / "lark-one").symlink_to(target / "lark-one")
+        (target / "unrelated").mkdir()
         env = dict(os.environ, HOME=home)
         subprocess.run(["bash", "-c", loop_setup], env=env, check=True)
         subprocess.run(["bash", "-c", loop_setup], env=env, check=True)
-        target = Path(home) / ".agents/skills"
         assert (target / "lark-one").resolve() == (source / "lark-one").resolve(), guide_path
         assert (target / "lark-two").resolve() == (source / "lark-two").resolve(), guide_path
-        assert not (target / "unrelated").exists(), guide_path
+        assert (target / "unrelated").is_dir(), guide_path
+        uninstall = bash_blocks(output)[-1]
+        cleanup = "\n".join(line for line in uninstall.splitlines() if line.startswith("rm "))
+        subprocess.run(["bash", "-c", cleanup], env=env, check=True)
+        assert not (target / "lark-one").is_symlink() and not (target / "lark-one").exists(), guide_path
+        assert not (target / "lark-two").is_symlink() and not (target / "lark-two").exists(), guide_path
+        assert not (source / "lark-one").exists() and not (source / "lark-two").exists(), guide_path
+        assert (target / "unrelated").is_dir() and (source / "unrelated").is_dir(), guide_path
     with tempfile.TemporaryDirectory() as home:
         (Path(home) / ".config/agents/skills").mkdir(parents=True)
         subprocess.run(["bash", "-c", loop_setup], env=dict(os.environ, HOME=home), check=True)
@@ -216,8 +255,12 @@ for skill in skills:
             old, new = wrap_replacements[(skill, lang)]
             assert old in expected, f"Missing approved wrap source: {target}"
             expected = expected.replace(old, new)
+        if (skill, lang) in command_replacements:
+            old, new = command_replacements[(skill, lang)]
+            assert old in expected, f"Missing approved command source: {target}"
+            expected = expected.replace(old, new)
         assert normalize(output) == normalize(expected), f"Unexpected transformation: {target}"
-        assert bash_blocks(output) == bash_blocks(source), f"Changed bash commands: {target}"
+        assert bash_blocks(output) == bash_blocks(expected), f"Changed bash commands: {target}"
         assert "www.zerone.run" not in output, f"Wrong prerequisite URL: {target}"
         scrubbed = output.replace("Zerone Hub Management", "").replace("https://github.com/Zerone-Agent/", "")
         assert "Zerone" not in scrubbed, f"Unconverted platform name: {target}"
@@ -414,12 +457,20 @@ for skill in skills:
             for block in extract(output):
                 subprocess.run(["bash", "-n"], input=block, text=True, check=True)
             if skill == "ego-browser":
+                assert "ego-browser" in output and "ego lite" in output, guide
                 assert "ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser" in output, guide
+                assert "rm -f ~/.agents/skills/ego-browser" in output, guide
                 assert "rm -rf ~/.config/agents/skills/ego-browser" in output, guide
             else:
+                assert "Feishu CLI" in output and "lark-cli" in output and "@larksuite/cli" in output, guide
                 assert 'ln -s "$skill" "$HOME/.agents/skills/$name"' in output, guide
                 assert "Re-run the symlink loop in step 2" in output or "重新执行第 2 步中的符号链接循环" in output, guide
+                assert "rm -rf ~/.agents/skills/lark-*" in output, guide
                 assert "rm -rf ~/.config/agents/skills/lark-*" in output, guide
+        elif skill == "skill-market":
+            old = "~/.agents/agent-use-skills/awesome-skills/skills/skill-market/scripts/market.py list"
+            expected_blocks = [block.replace(old, f"python3 {old}") for block in extract(source.read_text())]
+            assert extract(guide.read_text()) == expected_blocks, guide
         else:
             assert extract(guide.read_text()) == extract(source.read_text()), guide
         intro = Path(f"awesome-skills/introductions/{lang}/{skill}.md")

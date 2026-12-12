@@ -29,7 +29,7 @@ ln -s ~/.agents/agent-use-skills/awesome-skills/skills/skill-market ~/.agents/sk
 执行以下命令或重启 InsightFlow 后询问以验证是否安装成功：
 
 ```bash
-~/.agents/agent-use-skills/awesome-skills/skills/skill-market/scripts/market.py list
+python3 ~/.agents/agent-use-skills/awesome-skills/skills/skill-market/scripts/market.py list
 ```
 
 或者在 InsightFlow 中尝试询问：

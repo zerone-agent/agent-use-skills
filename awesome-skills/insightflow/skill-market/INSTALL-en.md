@@ -29,7 +29,7 @@ ln -s ~/.agents/agent-use-skills/awesome-skills/skills/skill-market ~/.agents/sk
 Run the following command or restart InsightFlow and try asking:
 
 ```bash
-~/.agents/agent-use-skills/awesome-skills/skills/skill-market/scripts/market.py list
+python3 ~/.agents/agent-use-skills/awesome-skills/skills/skill-market/scripts/market.py list
 ```
 
 Or in InsightFlow, try asking:
