@@ -1,5 +1,6 @@
 .agent
 .zerone
+.zerone-uploads/
 .DS_Store
 .worktrees/
 docs/
