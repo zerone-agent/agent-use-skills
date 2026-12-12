@@ -42,7 +42,10 @@ exist, then run repository-wide scope and content checks.
   `100644`.
 - CLI-guide acceptance additionally checks `bash -n` syntax, source product name preservation, explicit Universal
   symlink direction, Feishu update re-link instructions, uninstall cleanup, idempotent linking, and the empty-source
-  no-match path.
+  no-match path. Install and uninstall blocks are selected by section heading and unique command markers rather than
+  array indexes.
+- The final branch-level script executes the Task 1 guide contract embedded in this plan instead of duplicating CLI
+  assertions. This keeps one authoritative guide/CLI acceptance path while retaining an independent navigation gate.
 - The implementation plan retains repeated transformation code because the validation step independently recomputes
   the expected output; sharing the implementation under test would weaken that check.
 - Existing commits are not rewritten solely to normalize commit-message scopes. New commits use scoped subjects.
@@ -135,6 +138,21 @@ def transform(source: str) -> str:
 def bash_blocks(text: str) -> list[str]:
     return re.findall(r"```bash\n(.*?)```", text, re.DOTALL)
 
+INSTALL_HEADINGS = ("## Installation Steps", "## 安装步骤")
+UNINSTALL_HEADINGS = ("## Uninstallation", "## 卸载")
+
+def bash_blocks_in_section(text: str, headings: tuple[str, ...]) -> list[str]:
+    for heading in headings:
+        match = re.search(rf"(?m)^{re.escape(heading)}\n(.*?)(?=^## |\Z)", text, re.DOTALL)
+        if match:
+            return re.findall(r"```bash\n(.*?)```", match.group(1), re.DOTALL)
+    raise AssertionError(f"Missing section headings: {headings}")
+
+def unique_block_containing(blocks: list[str], markers: tuple[str, ...]) -> str:
+    candidates = [block for block in blocks if all(marker in block for marker in markers)]
+    assert len(candidates) == 1, f"Expected one block containing {markers}, found {len(candidates)}"
+    return candidates[0]
+
 translations = {
     ("jev-router", "zh"): ('- "do you have jev-router?"', '- "你是否有 jev-router 技能？"'),
     ("obsidian-cli", "zh"): ('- "Read my daily note"\n- "Search my vault for meeting notes"\n- "do you have obsidian-cli?"', '- "读取我的每日笔记"\n- "在我的笔记库中搜索会议笔记"\n- "你是否有 obsidian-cli 技能？"'),
@@ -187,6 +205,9 @@ def verify_guide_text(lang: str, output: str, guide_path: Path) -> None:
             continue
         assert len(line) <= 120, f"Non-code line exceeds 120 characters: {guide_path}"
         if lang == "zh":
+            quoted = re.match(r'^\s*-\s+"([^"]+)"\s*$', line)
+            if quoted:
+                assert any("\u4e00" <= char <= "\u9fff" for char in quoted.group(1)), guide_path
             assert not any(phrase in line for phrase in ("do you have", "Read my daily note", "Search my vault")), guide_path
         else:
             assert not any("\u4e00" <= char <= "\u9fff" for char in line), guide_path
@@ -199,8 +220,15 @@ def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> No
     assert "~/.agents" in output, f"Missing agents path: {guide_path}"
     if skill == "ego-browser":
         assert "ego-browser" in output and "ego lite" in output, guide_path
-        assert "ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser" in output, guide_path
-        uninstall = bash_blocks(output)[-1]
+        install_block = unique_block_containing(
+            bash_blocks_in_section(output, INSTALL_HEADINGS),
+            ("--agent universal", "ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser"),
+        )
+        uninstall = unique_block_containing(
+            bash_blocks_in_section(output, UNINSTALL_HEADINGS),
+            ("rm -f ~/.agents/skills/ego-browser", "rm -rf ~/.config/agents/skills/ego-browser"),
+        )
+        assert "ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser" in install_block, guide_path
         assert "rm -f ~/.agents/skills/ego-browser" in uninstall, guide_path
         assert "rm -rf ~/.config/agents/skills/ego-browser" in uninstall, guide_path
         with tempfile.TemporaryDirectory() as home:
@@ -219,12 +247,18 @@ def verify_cli_guide(skill: str, lang: str, output: str, guide_path: Path) -> No
             assert (source.parent / "unrelated").is_dir(), guide_path
         return
     assert "Feishu CLI" in output and "lark-cli" in output and "@larksuite/cli" in output, guide_path
-    assert 'ln -s "$skill" "$HOME/.agents/skills/$name"' in output, guide_path
+    install_block = unique_block_containing(
+        bash_blocks_in_section(output, INSTALL_HEADINGS),
+        ("npx skills add larksuite/cli", "--agent universal", "for skill in"),
+    )
+    assert 'ln -s "$skill" "$HOME/.agents/skills/$name"' in install_block, guide_path
     assert "Re-run the symlink loop in step 2" in output or "重新执行第 2 步中的符号链接循环" in output, guide_path
-    uninstall = bash_blocks(output)[-1]
+    uninstall = unique_block_containing(
+        bash_blocks_in_section(output, UNINSTALL_HEADINGS),
+        ("rm -rf ~/.agents/skills/lark-*", "rm -rf ~/.config/agents/skills/lark-*"),
+    )
     assert "rm -rf ~/.agents/skills/lark-*" in uninstall, guide_path
     assert "rm -rf ~/.config/agents/skills/lark-*" in uninstall, guide_path
-    install_block = bash_blocks(output)[1]
     loop_setup = "mkdir -p ~/.agents/skills\n" + install_block[install_block.index("for skill"):]
     with tempfile.TemporaryDirectory() as home:
         source = Path(home) / ".config/agents/skills"
@@ -445,15 +479,36 @@ Do not change the Agent-Ready table or skill-list tables.
 
 - [ ] **Step 3: Run the complete acceptance check**
 
-Rerun Task 1 Step 3 unchanged first; it owns guide transformation, Bash syntax, and CLI behavior acceptance.
-Then run this branch-level check:
+The script first executes the shared Task 1 guide acceptance contract embedded in this plan, then validates
+navigation. This keeps the CLI contract in one place instead of duplicating it at branch level.
 
 ```bash
 python3 - <<'PY'
 from pathlib import Path
 import re
-import subprocess
 
+def run_guide_contract() -> None:
+    plan_text = Path("docs/superpowers/plans/2026-12-12-insightflow.md").read_text()
+    blocks = []
+    current = None
+    for line in plan_text.splitlines():
+        if line == "```bash":
+            assert current is None, "Nested Bash fence"
+            current = []
+        elif line == "```" and current is not None:
+            blocks.append("\n".join(current))
+            current = None
+        elif current is not None:
+            current.append(line)
+    assert current is None, "Unclosed Bash fence"
+    for block in blocks:
+        match = re.search(r"python3 - <<'PY'\n(.*?)\nPY(?:\n|$)", block, re.DOTALL)
+        if match and re.search(r"(?m)^def verify_cli_guide\(", match.group(1)) and 'print("PASS: 16 InsightFlow' in match.group(1):
+            exec(compile(match.group(1), "insightflow-guide-contract", "exec"), {})
+            return
+    raise AssertionError("Shared Task 1 guide contract not found")
+
+run_guide_contract()
 skills = ("skill-market", "zhub-management", "jev-router", "obsidian-cli", "officecli", "opencli", "ego-browser", "feishu-cli")
 for name in ("README.md", "README-zh.md"):
     lines = Path(name).read_text().splitlines()
@@ -464,33 +519,7 @@ for name in ("README.md", "README-zh.md"):
 for skill in skills:
     for lang in ("en", "zh"):
         guide = Path(f"awesome-skills/insightflow/{skill}/INSTALL-{lang}.md")
-        source = Path(f"awesome-skills/zerone/{skill}/INSTALL-{lang}.md")
         assert guide.is_file(), guide
-        extract = lambda text: re.findall(r"```bash\n(.*?)```", text, re.DOTALL)
-        if skill in ("ego-browser", "feishu-cli"):
-            output = guide.read_text()
-            assert "--agent universal" in output, guide
-            assert "~/.config/agents/skills/" in output or '"$HOME"/.config/agents/skills/' in output, guide
-            for block in extract(output):
-                subprocess.run(["bash", "-n"], input=block, text=True, check=True)
-            uninstall = extract(output)[-1]
-            if skill == "ego-browser":
-                assert "ego-browser" in output and "ego lite" in output, guide
-                assert "ln -s ~/.config/agents/skills/ego-browser ~/.agents/skills/ego-browser" in output, guide
-                assert "rm -f ~/.agents/skills/ego-browser" in uninstall, guide
-                assert "rm -rf ~/.config/agents/skills/ego-browser" in uninstall, guide
-            else:
-                assert "Feishu CLI" in output and "lark-cli" in output and "@larksuite/cli" in output, guide
-                assert 'ln -s "$skill" "$HOME/.agents/skills/$name"' in output, guide
-                assert "Re-run the symlink loop in step 2" in output or "重新执行第 2 步中的符号链接循环" in output, guide
-                assert "rm -rf ~/.agents/skills/lark-*" in uninstall, guide
-                assert "rm -rf ~/.config/agents/skills/lark-*" in uninstall, guide
-        elif skill == "skill-market":
-            old = "~/.agents/agent-use-skills/awesome-skills/skills/skill-market/scripts/market.py list"
-            expected_blocks = [block.replace(old, f"python3 {old}") for block in extract(source.read_text())]
-            assert extract(guide.read_text()) == expected_blocks, guide
-        else:
-            assert extract(guide.read_text()) == extract(source.read_text()), guide
         intro = Path(f"awesome-skills/introductions/{lang}/{skill}.md")
         relative = f"../../insightflow/{skill}/INSTALL-{lang}.md"
         assert f"- [InsightFlow]({relative})" in intro.read_text(), intro
@@ -502,16 +531,17 @@ git diff --check
 git diff --name-only
 ```
 
-Expected: Python prints `PASS: InsightFlow Agent-Ready documentation acceptance checks`; `git diff --check` is silent;
-the name-only diff lists only `README.md` and `README-zh.md` because Tasks 1 and 2 are already committed.
+Expected: Python prints `PASS: 16 InsightFlow guides satisfy standard and reviewed CLI rules` followed by
+`PASS: InsightFlow Agent-Ready documentation acceptance checks`; `git diff --check` is silent; the name-only diff
+lists only `README.md` and `README-zh.md` because Tasks 1 and 2 are already committed.
 
 - [ ] **Step 4: Commit README changes and inspect the complete branch diff**
 
 ```bash
 git add README.md README-zh.md
 git commit -m "docs(insightflow): add supported framework entry"
-git diff --check main...HEAD
-git diff --stat main...HEAD
+git diff --check origin/main...HEAD
+git diff --stat origin/main...HEAD
 python3 - <<'PY'
 from pathlib import Path
 import subprocess
@@ -528,13 +558,14 @@ for skill in skills:
     for lang in ("en", "zh"):
         expected.add(f"awesome-skills/insightflow/{skill}/INSTALL-{lang}.md")
         expected.add(f"awesome-skills/introductions/{lang}/{skill}.md")
-actual = set(subprocess.check_output(["git", "diff", "--name-only", "main...HEAD"], text=True).splitlines())
+actual = set(subprocess.check_output(["git", "diff", "--name-only", "origin/main...HEAD"], text=True).splitlines())
 assert actual == expected, f"Scope mismatch: missing={expected - actual}, extra={actual - expected}"
 assert not any(path.startswith(("awesome-skills/skills/", "agent-ready/")) for path in actual)
 print("PASS: final branch scope contains exactly the 37 intended files")
 PY
 ```
 
-Expected final branch contents: one design document, one implementation plan, 16 InsightFlow installation guides,
-16 modified introduction files, two modified README files, and the `.gitignore` worktree-ignore entry. No files under
-`awesome-skills/skills/`, `agent-ready/`, or other platform directories may appear in the diff.
+Expected final branch contents against `origin/main...HEAD`: one design document, one implementation plan,
+16 InsightFlow installation guides, 16 modified introduction files, two modified README files, and the `.gitignore`
+worktree-ignore entry. No files under `awesome-skills/skills/`, `agent-ready/`, or other platform directories may
+appear in the diff.
