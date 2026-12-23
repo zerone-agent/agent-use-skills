@@ -103,7 +103,7 @@ Each framework provides its own skill loading mechanism. Please refer to the ins
 | **[jev-router](awesome-skills/introductions/en/jev-router.md)** | Operational skill for Jev Model Router: Docker Compose deployment, provider/model configuration, managed credentials, and automatic or explicit routing verification. | ✅ Verified |
 | **[openclaw-config-guard](awesome-skills/introductions/en/openclaw-config-guard.md)** | A safety-first maintenance skill for auditing and repairing OpenClaw configuration with deterministic validation, backups, rollback, and change reporting. | ✅ Verified |
 | **[ego-browser](awesome-skills/introductions/en/ego-browser.md)** | Drive the ego(lite) Chromium browser from any agent: reuse logged-in sessions, take semantic snapshots, fill forms, and run multi-step web tasks in isolated Spaces. | ✅ Verified |
-| **[ego-opencli](awesome-skills/introductions/en/ego-opencli.md)** | Coordinate Ego Lite and OpenCLI in one browser — page ops and Space handoff via ego-browser, structured search/ranking queries via OpenCLI adapters on the opencli-backend-ego backend. | 🔍 Pending Verification |
+| **[ego-opencli](awesome-skills/introductions/en/ego-opencli.md)** | Coordinate Ego Lite and OpenCLI in one browser — page ops and Space handoff via ego-browser, structured search/ranking queries via OpenCLI adapters on the opencli-backend-ego backend. | ✅ Verified |
 
 ### Productivity Tools
 
